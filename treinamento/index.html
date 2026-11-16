@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treinamento Eva Maternidade e Caju</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: telas de slide em três padrões (dividido com quadro vermelho, editorial para texto longo, frase grande para dados). Tema único, cores da Caju. */
+  color-scheme: light;
+  --vermelho:#D52F3E; --rosa-claro:#F3C5C9; --lima:#B8E772; --tinta:#1A260C; --tinta-2:#55604B;
+  --laranja:#FF7500; --verde-caju:#59D35A;
+  --papel:#FFFFFF; --fundo:#FAF8F5; --linha:#E7E2DB; --rosa-bg:#FBEBED; --lima-bg:#EFF9DD; --laranja-bg:#FFEEDD;
+  --magenta:var(--vermelho); --verde:#2E7D32;
+  --titulo:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --apoio:"Comfortaa","Poppins",system-ui,sans-serif;
+  --r:16px; --r-sm:12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--papel);color:var(--tinta);font-family:var(--titulo);font-size:clamp(14px,min(1.1vw + 6px,2.35vh),19px);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:700;text-wrap:balance;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4vw,3.6rem)}
+h2{font-size:clamp(1.45rem,2.5vw,2.3rem)}
+h3{font-size:1.05em;font-weight:600;line-height:1.3}
+h1 em,h2 em{font-style:normal}
+.num{font-variant-numeric:tabular-nums}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+#app{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+body.na-capa .topo,body.na-capa .base{display:none}
+body.na-capa #app{grid-template-rows:1fr}
+
+/* ---------- capa ---------- */
+.slide.capa{background:var(--vermelho);color:#fff;padding:0}
+.capa-c{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(18px,3.6vh,40px);padding:clamp(24px,6vh,72px) clamp(18px,5vw,72px)}
+.capa-logos{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,28px);animation:surge .7s cubic-bezier(.2,.8,.2,1) both}
+.capa-logos img{display:block;height:clamp(30px,5.2vh,50px);width:auto}
+.capa-logos .eva-l{height:clamp(34px,6vh,58px)}
+.capa-logos span{font-size:1.5em;font-weight:300;opacity:.7}
+.capa-olho{font-family:var(--apoio);font-weight:600;font-size:clamp(.8rem,1.25vw,1.15rem);letter-spacing:.01em;animation:surge .7s cubic-bezier(.2,.8,.2,1) .08s both}
+.capa-t{font-weight:800;font-size:clamp(1.9rem,4.7vw,5.2rem);line-height:1.08;letter-spacing:-.03em;animation:surge .7s cubic-bezier(.2,.8,.2,1) .16s both}
+.capa-t .l1,.capa-t .l2{display:block}
+.capa-t .l1{white-space:nowrap}
+.rot{display:inline-block;overflow:hidden;vertical-align:bottom;height:1.22em;margin-bottom:-.14em;transition:width .45s cubic-bezier(.3,.8,.3,1)}
+.rot span{display:inline-block;white-space:nowrap;color:var(--rosa-claro);transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .35s}
+.rot span.sai{transform:translateY(-85%);opacity:0}
+.rot span.pre{transform:translateY(85%);opacity:0;transition:none}
+.capa-sub{font-size:clamp(1rem,1.75vw,1.7rem);font-weight:400;line-height:1.45;max-width:34em;animation:surge .7s cubic-bezier(.2,.8,.2,1) .24s both}
+.capa-btn{border:0;background:var(--lima);color:var(--tinta);font-weight:600;font-size:clamp(1rem,1.5vw,1.45rem);padding:.85em 2em;border-radius:999px;transition:transform .2s,box-shadow .2s;animation:surge .7s cubic-bezier(.2,.8,.2,1) .32s both}
+.capa-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(26,38,12,.25)}
+.capa-btn:active{transform:scale(.98)}
+.capa-btn:focus-visible{outline-color:#fff}
+@keyframes surge{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- controles da apresentadora ---------- */
+.painel-host{position:fixed;left:14px;bottom:56px;z-index:20;width:min(380px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-radius:var(--r);box-shadow:0 18px 48px rgba(0,0,0,.28);padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+body:not(.na-capa) .painel-host{bottom:118px}
+.painel-host .linha-btn{display:flex;flex-wrap:wrap;gap:8px}
+ul.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:flex;gap:12px;padding:5px 0;border-top:1px solid var(--linha);font-size:13px}
+.agenda .t{width:5em;flex:none;font-weight:600;color:var(--vermelho)}
+
+/* ---------- quiz: pergunta grande à esquerda, quadro vermelho à direita ---------- */
+.slide[data-quiz]{padding:0;background:var(--papel)}
+.qz{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.qz-esq{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6vh,16px);padding:clamp(20px,4vh,48px) clamp(20px,4.5vw,72px);animation:surge .6s cubic-bezier(.2,.8,.2,1) both}
+.qz-num{font-weight:800;font-size:clamp(3rem,7vw,6.2rem);line-height:.95;letter-spacing:-.04em;color:var(--vermelho)}
+.qz-p{font-weight:700;font-size:clamp(1.5rem,2.9vw,3rem);line-height:1.14;letter-spacing:-.025em}
+.qz-p.menor{font-size:clamp(1.4rem,2.3vw,2.3rem)}
+.qz-cen{font-size:clamp(.95rem,1.25vw,1.2rem);line-height:1.5;color:var(--tinta-2);border-left:4px solid var(--vermelho);padding-left:14px}
+.qz-pe{display:flex;align-items:flex-end;gap:16px;margin-top:clamp(6px,2vh,22px)}
+.qz-masc{flex:none;height:clamp(84px,15vh,140px);width:auto;transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+.qz-masc.pula{animation:salto .7s cubic-bezier(.3,1.6,.5,1),respira 3.2s ease-in-out .7s infinite}
+@keyframes respira{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+@keyframes salto{0%{transform:scale(.6) translateY(20px)}60%{transform:scale(1.12) translateY(-14px)}100%{transform:none}}
+.qz-lado{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:6px}
+.qz-dir{position:relative;overflow:hidden;margin:clamp(12px,2.4vh,24px);margin-left:0;border-radius:clamp(20px,2.4vw,36px);background:var(--vermelho);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,20px);padding:clamp(18px,3.4vw,52px);animation:entraDir .7s cubic-bezier(.2,.8,.2,1) both}
+.qz-dir::before,.qz-dir::after{content:"";position:absolute;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.4) 1.6px,transparent 2px);background-size:14px 14px}
+.qz-dir::before{right:-20px;bottom:-20px;width:240px;height:240px;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%)}
+.qz-dir::after{left:18px;top:14px;width:120px;height:56px;opacity:.6}
+@keyframes entraDir{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.quiz{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(8px,1.5vh,14px)}
+.opc{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;background:var(--papel);border:0;border-radius:18px;padding:clamp(11px,1.9vh,18px) 20px;font-weight:600;font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.25;color:var(--tinta);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,opacity .3s,background .25s;animation:surge .5s cubic-bezier(.2,.8,.2,1) both}
+.opc:nth-child(1){animation-delay:.15s}.opc:nth-child(2){animation-delay:.22s}.opc:nth-child(3){animation-delay:.29s}.opc:nth-child(4){animation-delay:.36s}
+.opc:hover:not(:disabled){transform:translateX(8px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.opc:disabled{cursor:default;opacity:1}
+.opc:focus-visible{outline-color:#fff}
+.opc .letra{width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:var(--rosa-bg);color:var(--vermelho);font-weight:800;position:relative;z-index:1;transition:background .25s,color .25s}
+.opc .txt,.opc .cont{position:relative;z-index:1}
+.opc .cont{font-family:var(--apoio);font-size:.72em;font-weight:700;min-width:3.5em;text-align:right}
+.opc .barra{position:absolute;inset:0 auto 0 0;width:0;background:rgba(26,38,12,.1);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.opc.minha{box-shadow:0 0 0 4px var(--lima)}
+.opc.minha .letra{background:var(--tinta);color:#fff}
+.qz-dir.rev .opc{opacity:.5}
+.qz-dir.rev .opc.certa{opacity:1;background:var(--lima);box-shadow:none}
+.qz-dir.rev .opc.certa .letra{background:var(--tinta);color:var(--lima)}
+.qz-dir.rev .opc.errada{opacity:1;background:var(--rosa-claro);box-shadow:none;animation:treme .45s}
+.qz-dir.rev .opc.errada .letra{background:var(--vermelho);color:#fff}
+@keyframes treme{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.fb{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-radius:18px;padding:16px 20px;background:rgba(255,255,255,.14);color:#fff;animation:surge .5s cubic-bezier(.2,.8,.2,1) both}
+.fb b{font-size:1.25em;font-weight:800;line-height:1.2}
+.fb p{color:#fff;font-size:.95em}
+.fb .tag{margin-top:8px}
+/* ---------- estrutura ---------- */
+.topo{display:flex;align-items:center;justify-content:center;padding:12px 20px;background:var(--tinta);color:#fff}
+.topo .blocos,.topo .tempo,.topo .bloco-atual{display:none!important}
+.marca{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.marca img{display:block;height:22px;width:auto}
+.marca .eva-l{height:26px}
+.marca .x{opacity:.6}
+.palco{position:relative;overflow:hidden;min-height:0;background:var(--papel)}
+#confete{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.slide{position:absolute;inset:0;overflow-y:auto;display:none;background:var(--papel)}
+.slide.ativo{display:block}
+.olho{font-family:var(--apoio);font-size:.74em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vermelho)}
+.nota{font-size:.82em;color:var(--tinta-2)}
+.fonte{font-family:var(--apoio);font-size:.76em;font-weight:600;color:var(--tinta-2)}
+.tag{display:inline-flex;align-self:flex-start;padding:3px 11px;border-radius:999px;font-family:var(--apoio);font-size:.7em;font-weight:700;background:var(--lima);color:var(--tinta)}
+.tag.rosa{background:var(--vermelho);color:#fff}
+.btn{border:0;background:var(--lima);color:var(--tinta);border-radius:999px;padding:10px 22px;font-weight:600;font-size:.92em;transition:transform .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.btn.sec{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+a{color:var(--vermelho);font-weight:600}
+a.capa-btn{display:inline-block;text-decoration:none;color:var(--tinta)}
+ul.limpa{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.linha-btn{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+/* destaque verde que se pinta ao entrar na tela */
+.pill{background:var(--lima);color:var(--tinta);border-radius:.45em;padding:0 .24em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.slide.ativo .pill{background:linear-gradient(var(--lima),var(--lima)) no-repeat 0 0/0% 100%;animation:marca .75s cubic-bezier(.6,0,.2,1) .35s forwards}
+@keyframes marca{to{background-size:100% 100%}}
+.pill.vm{background-color:transparent;background-image:linear-gradient(var(--vermelho),var(--vermelho));background-repeat:no-repeat;background-size:100% 100%;color:#fff}
+.slide.ativo .pill.vm{background-image:linear-gradient(var(--vermelho),var(--vermelho));background-size:0% 100%;color:var(--tinta);animation:marca .75s cubic-bezier(.6,0,.2,1) .35s forwards,vmcor .5s ease .6s forwards}
+@keyframes vmcor{to{color:#fff}}
+/* rosto redondo no meio da frase */
+.bola{display:inline-block;width:1.08em;height:1.08em;border-radius:50%;overflow:hidden;vertical-align:-.17em;background:var(--rosa-claro);margin:0 .04em}
+.bola img{display:block;width:100%;height:100%;object-fit:cover}
+.bola.juca{background:var(--lima)}
+.bola.juca img{object-fit:contain;padding:9% 12% 4%}
+.slide.ativo .bola{animation:salto .7s cubic-bezier(.3,1.6,.5,1) .55s both}
+
+/* ---------- padrão dividido: texto à esquerda, quadro vermelho à direita ---------- */
+.slide.cheio{padding:0}
+.sp{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sp.larga{grid-template-columns:minmax(0,1.22fr) minmax(0,.92fr)}
+.sp-esq{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.8vh,18px);padding:clamp(18px,3.6vh,44px) clamp(20px,4vw,64px);animation:surge .6s cubic-bezier(.2,.8,.2,1) both}
+.sp-t{font-weight:700;font-size:clamp(1.55rem,2.9vw,2.9rem);line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+.sp-lead{font-size:clamp(.98rem,1.28vw,1.2rem);line-height:1.5;color:var(--tinta-2);max-width:38em}
+.sp-dir{position:relative;overflow:hidden;min-width:0;margin:clamp(12px,2.4vh,24px);margin-left:0;border-radius:clamp(20px,2.4vw,36px);background:var(--vermelho);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,20px);padding:clamp(20px,3.2vw,48px);animation:entraDir .7s cubic-bezier(.2,.8,.2,1) both}
+.sp-dir::before,.sp-dir::after{content:"";position:absolute;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.4) 1.6px,transparent 2px);background-size:14px 14px}
+.sp-dir::before{right:-20px;bottom:-20px;width:240px;height:240px;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%)}
+.sp-dir::after{left:18px;top:14px;width:120px;height:56px;opacity:.6}
+.sp-dir>*{position:relative;z-index:1}
+.sp-dir p{color:#fff}
+.sp-dir .nota{color:#FBE0E3}
+.sp-dir .btn{align-self:flex-start}
+.sp-dir h3{font-size:.95em;font-weight:600}
+.sp-rot{font-family:var(--apoio);font-size:.74em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rosa-claro)}
+.sp-h{font-weight:700;font-size:clamp(1.35rem,2.3vw,2.3rem);line-height:1.15;letter-spacing:-.02em}
+.sp-fala{font-weight:600;font-size:clamp(1.2rem,2vw,2rem);line-height:1.32;letter-spacing:-.015em}
+.sp-fala.menor{font-size:clamp(1.02rem,1.5vw,1.45rem);font-weight:500}
+.sp-in{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px)}
+.sp-in.troca,.sp-fala.troca{animation:surge .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* cards escuros das dores */
+.dcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.dcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:clamp(130px,24vh,210px);text-align:left;border:0;border-radius:clamp(16px,1.6vw,24px);background:var(--tinta);color:#fff;padding:clamp(10px,1vw,16px);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:surge .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 60ms + 150ms)}
+.dcard:hover{transform:translateY(-4px)}
+.dcard[aria-selected="true"]{box-shadow:0 0 0 4px var(--lima);transform:translateY(-4px)}
+.dcard:focus-visible{outline-offset:6px}
+.dcard .n{font-weight:800;font-size:clamp(1.5rem,2.4vw,2.4rem);line-height:1;letter-spacing:-.04em}
+.dcard{justify-content:flex-end;padding-top:calc(clamp(44px,4.4vw,68px) + clamp(18px,1.8vw,30px))}
+.dcard .t{font-weight:600;font-size:clamp(.86rem,1.18vw,1.25rem);line-height:1.2;letter-spacing:-.01em;padding-right:.2em}
+.dcard.dica .t{font-size:clamp(.85rem,1.1vw,1.1rem)}
+.dcard .bola{position:absolute;right:clamp(10px,1vw,16px);top:clamp(10px,1vw,16px);width:clamp(44px,4.4vw,68px);height:clamp(44px,4.4vw,68px);margin:0;background:#fff}
+.hero .bola:not(.juca){width:1.2em;height:1.2em;vertical-align:-.22em;background:#fff;box-shadow:0 0 0 .07em var(--rosa-claro)}
+.hero .bola:not(.juca) img,.dcard .bola:not(.juca) img{object-fit:cover;object-position:50% 8%;transform:scale(1.15);transform-origin:50% 0}
+.dcard.dica{background:var(--rosa-bg);color:var(--tinta);cursor:default;justify-content:flex-end}
+.dcard.dica:hover{transform:none}
+.dcard.dica img{position:absolute;right:10px;top:10px;height:46%;width:auto;animation:respira 3.2s ease-in-out infinite}
+.dcard.dica .t{font-weight:500}
+.dd{display:flex;flex-direction:column;gap:2px}
+.dd span{font-family:var(--apoio);font-size:.7em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--rosa-claro)}
+.dd p{font-size:clamp(.95rem,1.2vw,1.15rem);line-height:1.45}
+.dd.eva{background:#fff;border-radius:18px;padding:14px 18px}
+.dd.eva span{color:var(--vermelho)}
+.dd.eva p{color:var(--tinta)}
+
+/* listas */
+ul.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+ul.ck li{display:flex;gap:12px;align-items:baseline;font-size:clamp(.98rem,1.25vw,1.18rem);line-height:1.4}
+ul.ck li::before{content:"";flex:none;width:.55em;height:.55em;border-radius:50%;background:var(--vermelho);transform:translateY(-.1em)}
+ul.bl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:10px;font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.45}
+ul.bl li::marker{color:var(--lima)}
+.perg{background:var(--lima);color:var(--tinta);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.perg span{font-family:var(--apoio);font-size:.7em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sp-dir .perg p{color:var(--tinta);font-weight:600;font-size:clamp(1.05rem,1.55vw,1.45rem);line-height:1.3}
+
+/* painel do RH */
+.vlist{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,32px)}
+.vlist h3{font-size:.74em;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.vlist li{padding:7px 0;border-top:1px solid var(--linha);font-size:clamp(.92rem,1.15vw,1.1rem);line-height:1.35}
+.ve li::before{content:"✓  ";color:#2E7D32;font-weight:700}
+.nao-ve li::before{content:"✕  ";color:var(--vermelho);font-weight:700}
+.mock{background:#fff;color:var(--tinta);border-radius:22px;padding:clamp(14px,1.8vw,24px);display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(0,0,0,.18);animation:surge .6s cubic-bezier(.2,.8,.2,1) .25s both}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--fundo);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font-weight:800;font-size:1.55em;line-height:1.1;letter-spacing:-.02em}
+.kpi span{font-size:.76em;color:var(--tinta-2)}
+.dist{display:grid;gap:7px}
+.dist div{display:grid;grid-template-columns:9em 1fr 2.6em;align-items:center;gap:10px;font-size:.82em}
+.dist i{display:block;height:11px;border-radius:6px;background:var(--vermelho);transform-origin:left;animation:cresce .9s cubic-bezier(.2,.8,.2,1) .45s both}
+.dist div:nth-child(even) i{background:var(--laranja)}
+@keyframes cresce{from{transform:scaleX(0)}to{transform:none}}
+
+/* números grandes dos cases */
+.big2{display:flex;flex-direction:column;gap:clamp(10px,2.4vh,22px)}
+.bign{font-weight:800;font-size:clamp(3.2rem,8vw,7rem);line-height:.92;letter-spacing:-.05em}
+.bign.a{color:var(--rosa-claro)}
+.bign.b{color:var(--lima)}
+.big2 p{font-size:clamp(.95rem,1.25vw,1.15rem);max-width:26em;margin-top:6px}
+.sep{height:1px;background:rgba(255,255,255,.35)}
+
+/* planos */
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.plano{background:#fff;color:var(--tinta);border-radius:22px;padding:clamp(14px,1.6vw,22px);display:flex;flex-direction:column;gap:7px;animation:surge .55s cubic-bezier(.2,.8,.2,1) .2s both}
+.plano+.plano{animation-delay:.32s;box-shadow:0 0 0 4px var(--lima)}
+.plano h3{font-size:1.35em;font-weight:700;letter-spacing:-.02em}
+.sp-dir .plano p{color:var(--tinta-2)}
+.plano .de{font-size:.86em}
+.plano ul{margin:0;padding-left:1.05em;font-size:.88em;display:flex;flex-direction:column;gap:3px}
+.plano ul li::marker{color:var(--vermelho)}
+.sp-dir .plano .preco{margin-top:auto;padding-top:10px;border-top:1px solid var(--linha);font-size:.8em}
+.plano .preco b{display:block;font-size:1.9em;font-weight:800;letter-spacing:-.03em;color:var(--vermelho);line-height:1.15}
+
+/* calculadora */
+.calc-in{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:.85em;font-weight:600}
+.campo input[type=number]{font:inherit;font-size:1.35em;font-weight:700;padding:7px 14px;border:2px solid var(--linha);border-radius:14px;width:8em;background:#fff;color:var(--tinta)}
+.campo input[type=number]:focus{border-color:var(--tinta);outline:0}
+.seg{display:flex;gap:6px}
+.seg label{text-align:center;padding:9px 18px;border:2px solid var(--linha);border-radius:999px;cursor:pointer;background:#fff;font-weight:600}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--lima);background:var(--lima)}
+.seg label:has(input:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}
+.tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.84em}
+th,td{padding:8px 11px;text-align:right;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.86em;color:var(--tinta-2);font-weight:600;background:var(--fundo)}
+tbody tr:last-child td{border-bottom:0}
+td.cj,th.cj{color:var(--vermelho);font-weight:700}
+tr.ativa td{background:#F2FADF}
+tr.ativa td.cj{background:var(--lima);color:var(--tinta)}
+.calc-total{font-weight:800;font-size:clamp(2.5rem,5.4vw,5rem);line-height:1;letter-spacing:-.045em}
+.res{display:flex;flex-direction:column}
+.res .l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.3);font-size:clamp(.9rem,1.12vw,1.06rem)}
+.res .l b{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* pitch */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:0;background:var(--fundo);box-shadow:inset 0 0 0 1.5px var(--linha);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9em;transition:transform .2s,background .2s}
+.chips button:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.chips button[aria-selected="true"]{background:var(--vermelho);color:#fff;box-shadow:none}
+ol.call{margin:0;padding:0;list-style:none;counter-reset:c;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px)}
+ol.call li{counter-increment:c;display:grid;grid-template-columns:2.1em 1fr;gap:12px;align-items:start;font-size:clamp(.98rem,1.22vw,1.15rem);line-height:1.4}
+ol.call li::before{content:counter(c);width:1.9em;height:1.9em;border-radius:50%;background:var(--vermelho);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85em}
+
+/* perguntas */
+.qa-l{margin:0;display:flex;flex-direction:column}
+.qa-l div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4px 18px;padding:8px 0;border-top:1px solid var(--linha);font-size:clamp(.86rem,1.05vw,1rem);line-height:1.35}
+.qa-l dt{font-weight:600}
+.qa-l dd{margin:0;color:var(--tinta-2)}
+.sp-dir .campo{color:#fff;font-weight:500}
+textarea{font:inherit;width:100%;min-height:96px;padding:12px 14px;border:0;border-radius:16px;background:#fff;color:var(--tinta);resize:vertical}
+#perguntaForm{display:flex;flex-direction:column;gap:12px}
+#perguntaForm input[type=text]{font:inherit;width:100%;padding:10px 14px;border:0;border-radius:14px;background:#fff;color:var(--tinta)}
+#perguntaForm textarea{min-height:96px}
+.perg-envio{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35)}
+#perguntaForm input:focus,#perguntaForm textarea:focus{outline:3px solid var(--lima);outline-offset:2px}
+.btn.sec-claro{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.recebidas{display:flex;flex-direction:column;gap:8px;max-height:36vh;overflow-y:auto}
+.recebidas div{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;font-size:.9em}
+#perguntasHost{display:flex;flex-direction:column;gap:10px}
+
+/* ---------- padrão editorial: muito texto ---------- */
+.ed{max-width:1180px;margin:0 auto;padding:clamp(20px,4.2vh,52px) clamp(20px,5vw,72px) clamp(24px,4vh,48px);display:flex;flex-direction:column;gap:clamp(10px,2vh,20px)}
+.ed-t{font-weight:700;font-size:clamp(1.8rem,3.4vw,3.4rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;max-width:15.5em;animation:surge .6s cubic-bezier(.2,.8,.2,1) both}
+.ed-t em{font-style:normal}
+.ed hr{width:100%;border:0;border-top:1px solid var(--tinta);margin:clamp(4px,1.4vh,16px) 0 clamp(4px,1vh,10px);transform-origin:left;animation:linha 1s cubic-bezier(.6,0,.2,1) .2s both}
+@keyframes linha{from{transform:scaleX(0)}to{transform:none}}
+.ed-rows{display:flex;flex-direction:column;gap:clamp(12px,2.2vh,24px)}
+.ed-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:6px clamp(16px,4vw,64px);align-items:baseline}
+.slide.ativo .ed-l{animation:surge .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.ativo .ed-l:nth-child(1){animation-delay:.3s}.slide.ativo .ed-l:nth-child(2){animation-delay:.38s}.slide.ativo .ed-l:nth-child(3){animation-delay:.46s}.slide.ativo .ed-l:nth-child(4){animation-delay:.54s}.slide.ativo .ed-l:nth-child(5){animation-delay:.62s}
+.ed-l .k{font-size:.74em;font-weight:500;letter-spacing:.05em;text-transform:uppercase;line-height:1.4}
+.ed-l .k.q{font-size:clamp(1.05rem,1.45vw,1.4rem);font-weight:700;letter-spacing:-.015em;text-transform:none;line-height:1.35}
+.ed-l .v{margin:0;font-size:clamp(1rem,1.35vw,1.28rem);line-height:1.5}
+.ed.compacta .ed-t{font-size:clamp(1.6rem,2.9vw,2.9rem)}
+.ed.compacta .ed-rows{gap:clamp(8px,1.6vh,16px)}
+.ed.compacta .ed-l .v{font-size:clamp(.95rem,1.2vw,1.14rem)}
+.jor{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
+.jor figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;width:auto;text-align:center;font-size:.78em;font-weight:600;line-height:1.2}
+.jor img{width:100%;aspect-ratio:4/5;border-radius:18px;object-fit:cover;box-shadow:inset 0 0 0 1px var(--linha);border:1px solid var(--linha);background:var(--rosa-claro);transition:transform .25s}
+.jor figure:hover img{transform:translateY(-4px) rotate(-5deg)}
+.plista{display:flex;flex-direction:column}
+.plista div{display:flex;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid var(--linha)}
+.plista div:first-child{padding-top:0}
+.plista span{flex:1}
+.plista b{font-weight:600;white-space:nowrap}
+.ed-l.exclusivo .v{font-size:clamp(1.15rem,1.7vw,1.6rem);font-weight:600;line-height:1.35}
+
+/* ---------- padrão frase grande: um dado por tela ---------- */
+.hero{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(14px,3vh,30px);padding:clamp(24px,5vh,64px) clamp(20px,6vw,96px)}
+.hero-t{font-weight:600;font-size:clamp(1.9rem,4.5vw,4.5rem);line-height:1.14;letter-spacing:-.035em;max-width:16.5em;text-wrap:balance;animation:surge .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .olho{animation:surge .6s cubic-bezier(.2,.8,.2,1) both}
+.hero .fonte{animation:surge .6s cubic-bezier(.2,.8,.2,1) .3s both}
+.hero .sub{font-size:clamp(1rem,1.6vw,1.45rem);line-height:1.45;max-width:34em;animation:surge .6s cubic-bezier(.2,.8,.2,1) .2s both}
+.hero .capa-btn{animation-delay:.35s}
+.slide.hero-v{background:var(--vermelho);color:#fff}
+.hero-v .olho{color:var(--rosa-claro)}
+.hero-v .fonte,.hero-v .sub{color:#fff}
+
+
+/* ---------- solução: fundo vermelho, protótipo, itens e linha do tempo ---------- */
+.slide.sol-v{background:var(--vermelho);color:#fff}
+.sol{min-height:100%;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,24px);padding:clamp(12px,2.4vh,30px) clamp(20px,4vw,64px)}
+.sol-v .olho{color:var(--rosa-claro)}
+.sol-logo{display:block;height:clamp(28px,4.2vh,44px);width:auto;align-self:flex-start}
+.sol-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:center}
+.sol-esq{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px);animation:surge .6s cubic-bezier(.2,.8,.2,1) both}
+.sol-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(8px,1.5vh,14px)}
+.sol-lista li{display:flex;align-items:center;gap:14px}
+.slide.ativo .sol-lista li{animation:surge .5s cubic-bezier(.2,.8,.2,1) both}
+.slide.ativo .sol-lista li:nth-child(1){animation-delay:.15s}.slide.ativo .sol-lista li:nth-child(2){animation-delay:.22s}.slide.ativo .sol-lista li:nth-child(3){animation-delay:.29s}.slide.ativo .sol-lista li:nth-child(4){animation-delay:.36s}.slide.ativo .sol-lista li:nth-child(5){animation-delay:.43s}
+.sol-ic{flex:none;width:clamp(38px,3.2vw,50px);height:clamp(38px,3.2vw,50px);border-radius:14px;background:var(--lima);color:var(--tinta);display:grid;place-items:center}
+.sol-ic svg{width:52%;height:52%}
+.sol-lista h3{font-size:clamp(1rem,1.35vw,1.3rem);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.sol-lista p{font-size:clamp(.86rem,1.05vw,1.02rem);line-height:1.35;color:#FBE0E3}
+.sol-dir{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:entraDir .7s cubic-bezier(.2,.8,.2,1) both}
+.sol-dir::before{content:"";position:absolute;left:4%;right:-6%;top:22%;bottom:4%;border-radius:999px;background:rgba(255,255,255,.13);transform:rotate(-8deg)}
+.sol-proto{position:relative;display:block;width:auto;max-width:118%;height:clamp(240px,calc(100vh - 380px),680px);margin:-2% -6% -2% 0;object-fit:contain;filter:drop-shadow(0 22px 34px rgba(60,0,10,.35))}
+.sol-box{position:relative;align-self:end;display:flex;gap:14px;align-items:center;background:#fff;color:var(--tinta);border-radius:22px;padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,22px);box-shadow:0 18px 40px rgba(60,0,10,.28);animation:surge .6s cubic-bezier(.2,.8,.2,1) 1.5s both}
+.sol-box .bola{flex:none;width:clamp(48px,4.4vw,64px);height:clamp(48px,4.4vw,64px);margin:0;background:var(--rosa-bg)}
+.sol-box .bola img{object-fit:cover;object-position:50% 8%;transform:scale(1.15);transform-origin:50% 0}
+.sol-box div{display:flex;flex-direction:column;gap:6px}
+.sol-box .tag{font-size:.78em;white-space:nowrap}
+.sol-box p{font-size:clamp(.8rem,.95vw,.95rem);line-height:1.38}
+.tl{display:grid;grid-template-columns:minmax(0,3.3fr) minmax(0,1.5fr) minmax(0,2.6fr);align-items:end;gap:clamp(14px,2.4vw,36px);padding-top:clamp(10px,1.6vh,18px);border-top:1px solid rgba(255,255,255,.35)}
+.tl-grupo{display:flex;flex-direction:column;gap:10px}
+.tl-extra{padding-left:clamp(14px,2.4vw,36px);border-left:1.5px dashed rgba(255,255,255,.45)}
+.tl-rot{font-family:var(--apoio);font-size:.72em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rosa-claro)}
+.tl-linha{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tl-main .tl-linha::before{content:"";position:absolute;left:12.5%;right:12.5%;top:calc(var(--tlb) / 2);height:3px;margin-top:-1.5px;border-radius:2px;background:var(--lima);transform-origin:left}
+.slide.ativo .tl-main .tl-linha::before{animation:linha 1.1s cubic-bezier(.6,0,.2,1) .5s both}
+.tl{--tlb:clamp(52px,5vw,74px)}
+.tl-no{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.tl-bola{display:block;width:var(--tlb);height:var(--tlb);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px var(--lima);transition:transform .25s}
+.tl-extra .tl-bola{box-shadow:0 0 0 3px #fff}
+.tl-bola img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.15);transform-origin:50% 0}
+.tl-no.casal .tl-bola img{object-position:50% 15%;transform:none}
+.tl-no:hover .tl-bola{transform:translateY(-4px) rotate(-4deg)}
+.slide.ativo .tl-no{animation:salto .6s cubic-bezier(.3,1.6,.5,1) both}
+.slide.ativo .tl-main .tl-no:nth-child(1){animation-delay:.55s}.slide.ativo .tl-main .tl-no:nth-child(2){animation-delay:.75s}.slide.ativo .tl-main .tl-no:nth-child(3){animation-delay:.95s}.slide.ativo .tl-main .tl-no:nth-child(4){animation-delay:1.15s}
+.slide.ativo .tl-extra .tl-no:nth-child(1){animation-delay:1.35s}.slide.ativo .tl-extra .tl-no:nth-child(2){animation-delay:1.5s}
+.tl-no figcaption{font-size:clamp(.8rem,1vw,.98rem);font-weight:600;line-height:1.2}
+@media (max-width:860px){
+  .sol-top,.tl{grid-template-columns:1fr}
+  .sol-proto{margin:0;max-width:100%}
+  .sol-proto{height:auto;max-height:52vh}
+  .tl-extra{padding-left:0;border-left:0}
+}
+
+/* ---------- painel do RH animado ---------- */
+#painel .sp-dir{justify-content:center;align-items:stretch}
+.pn{position:relative;z-index:1;background:#fff;color:var(--tinta);border-radius:24px;box-shadow:0 24px 50px rgba(60,0,10,.3);display:flex;flex-direction:column;overflow:hidden;height:clamp(320px,62vh,560px);animation:surge .6s cubic-bezier(.2,.8,.2,1) .2s both}
+.pn-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--linha);font-size:.82em}
+.pn-top b{flex:1;font-weight:700}
+.pn-top .tag{font-size:.72em}
+.pn-marca{display:flex;gap:5px}.pn-marca i{width:9px;height:9px;border-radius:50%;background:var(--linha)}.pn-marca i:first-child{background:var(--vermelho)}.pn-marca i:nth-child(2){background:var(--laranja)}.pn-marca i:nth-child(3){background:var(--lima)}
+.pn-telas{position:relative;flex:1;min-height:0}
+.pn-tela{position:absolute;inset:0;padding:clamp(12px,1.6vw,22px) clamp(14px,1.8vw,24px);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);opacity:0;transform:translateX(30px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.pn-tela.vis{opacity:1;transform:none;pointer-events:auto}
+.pn-tela.sai{opacity:0;transform:translateX(-30px)}
+.pn-h h4{margin:0;font-size:clamp(1rem,1.35vw,1.3rem);font-weight:700;letter-spacing:-.015em}
+.pn-h p{font-size:clamp(.78rem,.95vw,.92rem);color:var(--tinta-2)}
+.pn-corpo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.pn-pontos{display:flex;justify-content:center;gap:7px;padding:10px 0 14px}
+.pn-pontos button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--linha);transition:width .3s,background .3s}
+.pn-pontos button[aria-selected="true"]{width:26px;background:var(--vermelho)}
+/* kpis */
+.pn-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,10px)}
+.pn-kpis .k{grid-column:span 2;background:var(--fundo);border-radius:16px;padding:clamp(8px,1vw,14px);display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*90ms + 150ms)}
+.pn-kpis.c4 .k{grid-column:span 3}
+.pn-kpis .k:nth-child(4):nth-last-child(2),.pn-kpis .k:nth-child(5):last-child{grid-column:span 3}
+.on .pn-kpis .k{opacity:1;transform:none}
+.pn-kpis b{font-size:clamp(1.3rem,2vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.pn-kpis span{font-size:clamp(.74rem,.88vw,.86rem);font-weight:600;line-height:1.25}
+.pn-kpis small{font-size:clamp(.66rem,.78vw,.76rem);color:var(--tinta-2);line-height:1.25}
+.pn-var{align-self:flex-start;margin-top:4px;font-family:var(--apoio);font-size:clamp(.64rem,.76vw,.74rem);font-weight:700;padding:2px 9px;border-radius:99px;background:var(--lima-bg);color:var(--verde)}
+/* legenda */
+.pn-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:clamp(.72rem,.85vw,.84rem);font-weight:500}
+.pn-leg span{display:inline-flex;align-items:center;gap:6px}
+.pn-leg i{width:11px;height:11px;border-radius:50%;flex:none}
+.pn-leg i.tr{background:transparent;border:2.5px solid currentColor;width:12px;height:12px}
+/* linhas */
+.pn-svg{width:100%;height:100%;min-height:0;overflow:visible}
+.pn-svg text{font-family:var(--titulo);font-size:11px;fill:var(--tinta-2)}
+.pn-svg .gr{stroke:var(--linha);stroke-width:1}
+.pn-svg .ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1) .25s}
+.pn-svg .ln.b{transition-delay:.55s}
+.on .pn-svg .ln{stroke-dashoffset:0}
+.pn-svg .ar{opacity:0;transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.8,.2,1) .35s,opacity .6s .35s}
+.on .pn-svg .ar{opacity:1;transform:none}
+.pn-svg .pt,.pn-svg .vl{opacity:0;transition:opacity .4s 1.5s}
+.on .pn-svg .pt,.on .pn-svg .vl{opacity:1}
+.pn-svg .vl{font-weight:700;font-size:12px}
+/* rosca */
+.pn-rosca{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px)}
+.pn-rosca svg{width:clamp(130px,30vh,230px);height:auto;overflow:visible}
+.pn-rosca circle.sg{fill:none;stroke-width:22;transition:stroke-dasharray .9s cubic-bezier(.5,0,.2,1)}
+.pn-rosca .ct b{font-family:var(--titulo);font-size:26px;font-weight:800;fill:var(--tinta)}
+.pn-rosca text{font-family:var(--titulo);text-anchor:middle}
+.pn-rosca text.n{font-size:28px;font-weight:800;fill:var(--tinta);letter-spacing:-.5px}
+.pn-rosca text.l{font-size:10.5px;fill:var(--tinta-2)}
+/* barras */
+.pn-barras{display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.pn-barras .br{display:grid;grid-template-columns:6.4em 1fr;align-items:center;gap:10px;font-size:clamp(.78rem,.95vw,.92rem);font-weight:500}
+.pn-barras .br span:first-child{text-align:right}
+.pn-barras .tr{height:clamp(18px,3.4vh,30px);border-radius:8px;background:var(--fundo);overflow:hidden}
+.pn-barras .tr i{display:block;height:100%;border-radius:8px;background:var(--vermelho);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*120ms + 200ms)}
+.pn-eixo{display:grid;grid-template-columns:6.4em 1fr;gap:10px;font-size:.7em;color:var(--tinta-2)}
+.pn-eixo div{display:flex;justify-content:space-between}
+/* nps */
+.pn-nps{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px)}
+.pn-nps .big{display:flex;align-items:baseline;gap:10px}
+.pn-nps .big b{font-size:clamp(2.8rem,5vw,4.6rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.pn-nps .big span{font-weight:600;color:var(--tinta-2)}
+.pn-nps .bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--fundo)}
+.pn-nps .bar i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.pn-nps .bar i:nth-child(2){transition-delay:.5s}.pn-nps .bar i:nth-child(3){transition-delay:.8s}
+.pn-nps .sub{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px;border-top:1px solid var(--linha)}
+.pn-nps .sub span{display:block;font-size:.78em;color:var(--tinta-2)}
+.pn-nps .sub b{font-size:clamp(1.4rem,2.2vw,2rem);font-weight:800;letter-spacing:-.03em}
+.pn-nps .sub small{font-size:.6em;color:var(--tinta-2);font-weight:600}
+.pn-nps .sub span.pn-var{display:inline-block;vertical-align:middle;margin:0 0 0 6px;font-size:.7em;color:var(--verde)}
+.pn-kpis .pn-var{font-size:clamp(.64rem,.76vw,.74rem);font-weight:700}
+@media (prefers-reduced-motion:reduce){.pn-tela{transition:none}}
+@media (max-width:860px){.pn{height:440px}}
+
+/* ---------- como oferecer: passos ---------- */
+.ab-lead{font-size:clamp(1rem,1.35vw,1.28rem);line-height:1.5;max-width:46em}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.passo{position:relative;background:var(--fundo);border:1px solid var(--linha);border-radius:22px;padding:clamp(14px,1.8vw,26px);display:flex;flex-direction:column;gap:8px}
+.slide.ativo .passo{animation:surge .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.ativo .passo:nth-child(1){animation-delay:.25s}.slide.ativo .passo:nth-child(2){animation-delay:.4s}.slide.ativo .passo:nth-child(3){animation-delay:.55s}
+.passo:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * clamp(10px,1.4vw,20px) / 2 - .5em);top:50%;transform:translateY(-50%);width:1.6em;height:1.6em;border-radius:50%;background:var(--lima);color:var(--tinta);display:grid;place-items:center;font-weight:700;font-size:.85em;z-index:1}
+.passo-btn{align-self:flex-start;margin-top:auto;text-decoration:none;color:var(--tinta)}
+.passo-n{width:2.3em;height:2.3em;border-radius:50%;background:var(--vermelho);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05em}
+.passo h3{font-size:clamp(1.1rem,1.6vw,1.5rem);font-weight:700;letter-spacing:-.015em}
+.passo p{font-size:clamp(.92rem,1.15vw,1.08rem);line-height:1.45;color:var(--tinta-2)}
+.eva-fica{display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);background:var(--vermelho);color:#fff;border-radius:22px;padding:clamp(14px,1.8vw,24px) clamp(18px,2.4vw,32px);position:relative;overflow:hidden}
+.slide.ativo .eva-fica{animation:surge .55s cubic-bezier(.2,.8,.2,1) .75s both}
+.eva-fica::after{content:"";position:absolute;right:-20px;top:-30px;width:180px;height:140px;background-image:radial-gradient(rgba(255,255,255,.35) 1.6px,transparent 2px);background-size:14px 14px;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%)}
+.eva-fica img{flex:none;height:clamp(24px,2.8vw,38px);width:auto}
+.eva-fica div{display:flex;flex-direction:column;gap:4px;position:relative;z-index:1}
+.eva-fica p{font-size:clamp(.98rem,1.3vw,1.22rem);line-height:1.45}
+#abertura .ed-t{max-width:none}
+#abertura .ed{gap:clamp(8px,1.6vh,18px)}
+#abertura .passo{gap:6px}
+@media (max-width:860px){.passos{grid-template-columns:1fr}.passo:not(:last-child)::after{display:none}.eva-fica{flex-direction:column;align-items:flex-start}}
+
+/* ---------- em quais contas procurar ---------- */
+#perfil .ed-t{max-width:none}
+#perfil .ed{gap:clamp(8px,1.6vh,18px)}
+.contas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.conta{background:var(--fundo);border:1px solid var(--linha);border-radius:22px;padding:clamp(14px,1.8vw,26px);display:flex;flex-direction:column;gap:10px}
+.slide.ativo .conta{animation:surge .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.ativo .conta:nth-child(1){animation-delay:.25s}.slide.ativo .conta:nth-child(2){animation-delay:.4s}
+.conta-h{display:flex;align-items:center;gap:12px}
+.conta-h h3{font-size:clamp(1.1rem,1.6vw,1.5rem);font-weight:700;letter-spacing:-.015em}
+.conta>p{font-size:clamp(.92rem,1.15vw,1.08rem);color:var(--tinta-2)}
+.conta>p b{color:var(--tinta)}
+ul.chips-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips-l li{background:#fff;border:1.5px solid var(--linha);border-radius:999px;padding:6px 14px;font-size:clamp(.84rem,1.02vw,1rem);font-weight:600;line-height:1.25}
+.slide.ativo .chips-l li{animation:surge .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.45s + var(--k,0) * 50ms)}
+.conta-big{flex:none;font-weight:800;font-size:clamp(1.6rem,3vw,2.8rem);letter-spacing:-.04em;line-height:1;color:var(--lima)}
+#perfil .eva-fica{animation-delay:.7s}
+@media (max-width:860px){.contas{grid-template-columns:1fr}}
+
+/* ---------- operação ---------- */
+#operacao .ed-t{max-width:none}
+#operacao .ed{gap:clamp(8px,1.8vh,20px)}
+.op-fica{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.op-fica>div+div{padding-left:clamp(14px,2.4vw,36px);border-left:1px solid rgba(255,255,255,.35)}
+@media (max-width:860px){.op-fica{grid-template-columns:1fr}.op-fica>div+div{padding-left:0;border-left:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}}
+/* ---------- barra inferior ---------- */
+.base{display:flex;align-items:center;gap:12px;padding:10px 20px;border-top:1px solid var(--linha);background:var(--papel)}
+.seta{width:46px;height:46px;border-radius:50%;border:0;background:var(--papel);box-shadow:inset 0 0 0 1.5px var(--tinta);font-size:1.3em;font-weight:700;display:grid;place-items:center;flex:none;transition:transform .2s}
+.seta.prox{background:var(--lima);box-shadow:none}
+.seta:hover:not(:disabled){transform:scale(1.06)}
+.seta:disabled{opacity:.3;cursor:default}
+.prog{flex:1;height:6px;background:var(--linha);border-radius:3px;overflow:hidden;min-width:40px}
+.prog i{display:block;height:100%;background:var(--vermelho);width:0;transition:width .3s}
+.cont-slide{font-size:.8em;font-weight:600;color:var(--tinta-2);white-space:nowrap}
+.status{font-size:.74em;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--fundo);white-space:nowrap}
+.status.vivo{background:var(--vermelho);color:#fff}
+.seguir{font-size:.76em;font-weight:600;border:1px solid var(--linha);background:var(--papel);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.seguir[aria-pressed="true"]{background:#F2FADF}
+.cont-slide,.status{display:none!important}
+.seguir:not([hidden]){display:inline-block}
+.contato-btn{border:0;background:var(--tinta);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:.82em;white-space:nowrap;transition:transform .2s}
+.contato-btn:hover{transform:translateY(-2px)}
+.painel-contato{position:fixed;right:14px;bottom:78px;z-index:21;width:min(360px,calc(100vw - 28px));background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-radius:var(--r);box-shadow:0 18px 48px rgba(0,0,0,.28);padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:15px;animation:surge .35s cubic-bezier(.2,.8,.2,1) both}
+.painel-contato .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.painel-contato .fechar{border:0;background:var(--fundo);border-radius:50%;width:32px;height:32px;font-weight:700}
+.painel-contato .canal{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--linha)}
+.painel-contato .canal span{font-family:var(--apoio);font-size:.72em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vermelho)}
+.painel-contato .canal b{font-weight:600;word-break:break-all}
+.painel-contato .btn{text-decoration:none;display:inline-block;color:var(--tinta);font-weight:600}
+.hero-v .contato-btn{background:#fff;color:var(--tinta);font-size:clamp(.95rem,1.3vw,1.25rem);padding:.75em 1.8em}
+
+@media (max-width:860px){
+  .sp,.sp.larga,.qz{grid-template-columns:1fr}
+  .sp-esq,.qz-esq{justify-content:flex-start;padding-bottom:10px}
+  .sp-dir,.qz-dir{margin:0 12px 12px;justify-content:flex-start}
+  .qz-masc{height:72px}
+  .dcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ed-l,.vlist,.planos,.qa-l div{grid-template-columns:1fr}
+  .jor{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .topo,.base{padding:8px 14px}
+  .status{display:none}
+}
+@media (max-width:700px){
+  .capa-logos img{height:24px}
+  .capa-logos .eva-l{height:28px}
+  .capa-t{font-size:clamp(1.7rem,8.4vw,3rem)}
+  .capa-t .l1{white-space:normal}
+  .rot{display:block;height:auto;min-height:2.3em;width:auto!important;overflow:visible;margin:0}
+  .rot span{white-space:normal}
+  .rot span.sai,.rot span.pre{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .slide.ativo .pill{background-size:100% 100%}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topo">
+    <div class="marca" aria-label="Eva Maternidade e Caju"><img class="eva-l" src="img/eva-branco.svg" alt="Eva Maternidade"><span class="x">+</span><img src="img/caju-branco.svg" alt="Caju"></div>
+    <nav class="blocos" id="blocos" aria-label="Blocos do treinamento"></nav>
+    <div class="bloco-atual" id="blocoAtual"></div>
+    <div class="tempo num" id="tempo"></div>
+  </header>
+
+  <main class="palco" id="palco">
+        <canvas id="confete" aria-hidden="true"></canvas>
+
+    <section class="slide capa" id="capa" data-b="0">
+      <div class="capa-c">
+        <div class="capa-logos">
+          <img class="eva-l" src="img/eva-branco.svg" alt="Eva Maternidade">
+          <span aria-hidden="true">+</span>
+          <img src="img/caju-branco.svg" alt="Caju">
+        </div>
+        <p class="capa-olho">Treinamento para os times de CS, parceria e expansão</p>
+        <h1 class="capa-t" aria-label="Sua política de parentalidade é o nosso benefício">
+          <span class="l1" aria-hidden="true"><span id="rotPos">Sua</span> <span class="rot" id="rot"><span id="rotPal">política de parentalidade</span></span></span>
+          <span class="l2" aria-hidden="true">é o nosso benefício</span>
+        </h1>
+        <p class="capa-sub">Como oferecer a Eva Maternidade, parceira do portal do RH, para as contas que você atende.</p>
+        <button class="capa-btn" id="btnIniciar">Iniciar treinamento</button>
+      </div>
+    </section>
+    <section class="slide" id="checkin-1" data-b="1" data-quiz="q1"></section>
+    <section class="slide" id="checkin-2" data-b="1" data-quiz="q2"></section>
+    <section class="slide" id="checkin-3" data-b="1" data-quiz="q3"></section>
+    <section class="slide" id="checkin-4" data-b="1" data-quiz="q4"></section>
+    <section class="slide cheio" id="dores" data-b="2">
+      <div class="sp larga">
+        <div class="sp-esq">
+          <span class="olho">Dores do RH</span>
+          <h2 class="sp-t">As dores que você vai <span class="pill">ouvir</span> nas contas</h2>
+          <div class="dcards" id="doresLista" role="tablist" aria-label="Dores"></div>
+        </div>
+        <div class="sp-dir" id="dorDet" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="slide cheio" id="case-sicredi" data-b="3">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Turnover</span>
+                    <h2 class="sp-t">Sicredi e o turnover <span class="pill">depois da licença</span></h2>
+          <p class="sp-lead">A cooperativa perdia metade das colaboradoras que voltavam da licença. O que foi feito:</p>
+          <ul class="ck"><li>acompanhamento contínuo</li><li>rastreio de saúde mental</li><li>grupos de gestação e puerpério</li><li>plano de pós-parto e de retorno</li></ul>
+        </div>
+        <div class="sp-dir">
+          <div class="big2 num">
+            <div><div class="bign a">50%</div><p>de turnover entre as colaboradoras após a licença, antes da Eva Maternidade</p></div>
+            <div class="sep"></div>
+            <div><div class="bign b">100%</div><p>de retenção entre as colaboradoras acompanhadas. Todas continuam na empresa dois anos depois do retorno.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="case-retorno" data-b="3">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Retorno da licença</span>
+                    <h2 class="sp-t">Quando o gestor não sabe <span class="pill">conduzir a volta</span></h2>
+          <p class="sp-lead">Gestores que não sabiam conduzir o retorno geravam ansiedade e medo de demissão na colaboradora.</p>
+        </div>
+        <div class="sp-dir">
+          <span class="sp-rot">Com a Eva Maternidade</span>
+          <ul class="bl">
+            <li>A jornada de retorno prepara a colaboradora com antecedência: rede de apoio, amamentação e alinhamento com a empresa.</li>
+            <li>RH e lideranças recebem orientação para esse momento.</li>
+          </ul>
+          <div class="perg"><span>Pergunta para levar ao cliente</span><p>"Como os gestores de vocês se preparam para receber quem volta da licença?"</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="case-luto" data-b="3">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Luto gestacional</span>
+                    <h2 class="sp-t">Uma perda com 31 semanas e <span class="pill">um RH sem respostas</span></h2>
+          <p class="sp-lead">A colaboradora procurou o RH sem saber se teria licença-maternidade, quais benefícios a empresa oferecia e como seria acolhida.</p>
+        </div>
+        <div class="sp-dir">
+          <span class="sp-rot">Com a Eva Maternidade</span>
+          <ul class="bl">
+            <li><b>Para a família:</b> jornada Mãe de anjo, com psicólogas perinatais especializadas em luto, comunidade de famílias na mesma fase e rastreio de saúde mental.</li>
+            <li><b>Para o RH:</b> orientação sobre direitos e retorno, e material de treinamento para a liderança.</li>
+          </ul>
+          <div class="perg"><span>Pergunta para levar ao cliente</span><p>"Se uma colaboradora perdesse um bebê amanhã, o RH saberia como agir?"</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="impacto-4" data-b="4">
+      <div class="hero">
+        <span class="olho">O que as pesquisas dizem</span>
+        <h2 class="hero-t"><span class="pill">97,5%</span> das mães que trabalham ficariam mais tempo <span class="bola"><img src="img/jornada-gestante.jpg" alt=""></span> em uma empresa que as apoiasse.</h2>
+        <p class="fonte">Fonte: Executive Moms, 479 mães. Intenção declarada em pesquisa.</p>
+      </div>
+    </section>
+    <section class="slide cheio hero-v" id="impacto-frase" data-b="4">
+      <div class="hero">
+        <h2 class="hero-t">A maternidade não afasta mulheres do trabalho. <span class="bola juca"><img src="img/juca-oculos.png" alt=""></span> <span class="pill">A falta de apoio, sim.</span></h2>
+      </div>
+    </section>
+    <section class="slide cheio sol-v" id="solucao" data-b="2">
+      <div class="sol">
+        <div class="sol-top">
+          <div class="sol-esq">
+            <img class="sol-logo" src="img/eva-branco.svg" alt="Eva Maternidade">
+            <h2 class="sp-t">Cuidado <span class="pill">contínuo</span> para famílias em crescimento</h2>
+            <ul class="sol-lista">
+            <li><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><h3>Jornada guiada e personalizada</h3><p>Plano de cuidado e ferramentas para cada fase.</p></div></li>
+            <li><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></span><div><h3>Acompanhamento com obstetrizes</h3><p>Consultas e plantão de dúvidas via chat, no plano Cuidado.</p></div></li>
+            <li><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 14.2A5.5 5.5 0 0 1 20.5 19"/></svg></span><div><h3>Conteúdo, workshops e comunidade</h3><p>Orientação por fase, semana a semana.</p></div></li>
+            <li><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11.5h2l1-2 1.5 4 1-2h1.5"/></svg></span><div><h3>Rastreio de saúde mental</h3><p>Ansiedade, depressão e burnout parental, em todas as jornadas.</p></div></li>
+            <li><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V12"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></span><div><h3>Inteligência para cuidar</h3><p>Dados agregados de adesão, engajamento e jornada.</p></div></li>
+            </ul>
+          </div>
+          <div class="sol-dir">
+            <img class="sol-proto" src="img/prototipo-app.webp" alt="Telas do app da Eva Maternidade: escolha da jornada, checkpoints de saúde, semana da gestação e chat com obstetriz">
+          </div>
+        </div>
+        <div class="tl" aria-label="Jornadas">
+          <div class="tl-grupo tl-main"><span class="tl-rot">Da tentativa ao retorno</span>
+            <div class="tl-linha"><figure class="tl-no"><span class="tl-bola"><img src="img/jornada-tentante.jpg" alt=""></span><figcaption>Tentantes</figcaption></figure><figure class="tl-no"><span class="tl-bola"><img src="img/jornada-gestante.jpg" alt=""></span><figcaption>Gestantes</figcaption></figure><figure class="tl-no"><span class="tl-bola"><img src="img/jornada-puerperio.jpg" alt=""></span><figcaption>Puerpério</figcaption></figure><figure class="tl-no"><span class="tl-bola"><img src="img/jornada-retorno.jpg" alt=""></span><figcaption>Retorno ao trabalho</figcaption></figure></div></div>
+          <div class="tl-grupo tl-extra"><span class="tl-rot">Em qualquer fase</span>
+            <div class="tl-linha"><figure class="tl-no"><span class="tl-bola"><img src="img/jornada-mae-de-anjo.jpg" alt=""></span><figcaption>Mães de anjo</figcaption></figure><figure class="tl-no casal"><span class="tl-bola"><img src="img/jornada-pais.jpg" alt=""></span><figcaption>Pais e parceiros</figcaption></figure></div></div>
+          <div class="sol-box">
+            <span class="bola"><img src="img/jornada-pai.jpg" alt=""></span>
+            <div><span class="tag">Não é só para mulheres</span>
+            <p>Colaboradores homens têm jornada própria. A parceira de um colaborador entra com login próprio por meio dele, mesmo que trabalhe em outra empresa.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="painel" data-b="2">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Painel do RH</span>
+          <h2 class="sp-t">O RH enxerga o todo, <span class="pill">nunca a pessoa</span></h2>
+          <div class="vlist">
+            <div><h3>O RH vê</h3><ul class="limpa ve"><li>retenção e turnover do grupo contra a empresa</li><li>absenteísmo e motivos de afastamento</li><li>licenças, fases da jornada e NPS do benefício</li><li>sempre em dados agregados</li></ul></div>
+            <div><h3>O RH não vê</h3><ul class="limpa nao-ve"><li>quem está tentando engravidar ou grávida</li><li>quem perdeu um bebê</li><li>resultado de rastreio de qualquer pessoa</li></ul></div>
+          </div>
+          <p class="sp-lead">A Caju não tem acesso a dados de saúde. Recebe só os dados cadastrais da empresa.</p>
+        </div>
+        <div class="sp-dir">
+          <div class="pn" id="pn" aria-roledescription="carrossel" aria-label="Exemplo do painel do RH">
+            <div class="pn-top"><span class="pn-marca"><i></i><i></i><i></i></span><b>Painel do RH</b><span class="tag rosa">Dados ilustrativos</span></div>
+            <div class="pn-telas" id="pnTelas"></div>
+            <div class="pn-pontos" id="pnPontos" role="tablist" aria-label="Telas do painel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" id="abertura" data-b="2">
+      <div class="ed">
+        <span class="olho">Como oferecer a Eva</span>
+        <h2 class="ed-t">Você ouve, conecta e <span class="pill">envia o link</span></h2>
+        <hr>
+        <p class="ab-lead">A Eva Maternidade está no portal do RH, na Feirinha Caju. Clientes Caju contratam com preço diferenciado.</p>
+        <div class="passos">
+          <div class="passo"><span class="passo-n">1</span><h3>Ouvir a dor</h3><p>Nas conversas de renovação, expansão ou rotina, perceba quando o RH fala de licença, retorno, perda, saúde mental ou falta de dados.</p></div>
+          <div class="passo"><span class="passo-n">2</span><h3>Conectar</h3><p>Responda com um dado ou um case e apresente a Eva Maternidade em uma frase.</p></div>
+          <div class="passo"><span class="passo-n">3</span><h3>Preencher ou enviar o link</h3><p>Preencha a página com o cliente durante a conversa ou envie o link para o RH. Depois, a Eva entra em contato.</p><a class="btn passo-btn" href="https://caju.evamaternidade.com.br/" target="_blank" rel="noopener">Abrir a landing page ↗</a></div>
+        </div>
+        <div class="eva-fica">
+          <img src="img/eva-branco.svg" alt="Eva Maternidade">
+          <div><span class="sp-rot">O que fica com a Eva</span>
+          <p><b>Contrato, implantação, faturamento e suporte.</b> O contrato chega ao cliente em até 2 dias úteis após a solicitação.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" id="perfil" data-b="2">
+      <div class="ed">
+        <span class="olho">Em quais contas procurar</span>
+        <h2 class="ed-t">Quem tem perfil e <span class="pill">quando</span> puxar o assunto</h2>
+        <hr>
+        <div class="contas">
+          <div class="conta">
+            <div class="conta-h"><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M8 7h4M8 11h4M8 15h4"/><path d="M2 21h20"/></svg></span><h3>Perfil de cliente</h3></div>
+            <p>Empresas com <b>20 vidas ou mais</b>, especialmente com:</p>
+            <ul class="chips-l"><li>muitas mulheres em idade reprodutiva</li><li>turnover alto</li><li>pauta de diversidade ou ESG</li><li>licença estendida já oferecida</li><li>querem contratar mais mulheres</li><li>com alguma dor relacionada à parentalidade</li></ul>
+          </div>
+          <div class="conta">
+            <div class="conta-h"><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><h3>Momentos da conta</h3></div>
+            <p>Bons momentos para puxar o assunto:</p>
+            <ul class="chips-l"><li>renovação do contrato com a Caju</li><li>revisão do pacote de benefícios</li><li>resultado de pesquisa de clima</li><li>relatório de ESG ou diversidade</li><li>mês da mulher</li><li>Agosto Dourado</li><li>caso de licença, perda ou retorno difícil</li></ul>
+          </div>
+        </div>
+        <div class="eva-fica">
+          <span class="conta-big num">+10.000</span>
+          <div><span class="sp-rot">Mais de 10.000 vidas</span>
+          <p><b>Em vez de enviar o link, agende uma conversa com a Eva Maternidade.</b> Essas contas recebem proposta personalizada.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="planos" data-b="5">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Oferta Caju</span>
+          <h2 class="sp-t">Dois planos para <span class="pill">apresentar</span></h2>
+          <ul class="ck">
+            <li>Preço por vida/mês sobre o headcount total da empresa</li>
+            <li>Mínimo de 20 vidas</li>
+            <li>Sem custo para o colaborador</li>
+            <li>Os planos não se somam: quem começa no Essencial pode fazer upgrade para o Cuidado</li>
+          </ul>
+        </div>
+        <div class="sp-dir">
+          <div class="planos">
+            <div class="plano">
+              <h3>Essencial</h3>
+              <p class="de">A jornada completa no app, para todos</p>
+              <ul><li>app com a marca da empresa</li><li>todas as jornadas</li><li>conteúdo e comunidade</li><li>checkpoints de saúde</li><li>painel de engajamento</li></ul>
+              <p class="preco num">Preço Caju a partir de<b>R$ 2,70</b>por vida/mês</p>
+            </div>
+            <div class="plano">
+              <span class="tag">O mais completo</span>
+              <h3>Cuidado</h3>
+              <p class="de">Tudo do Essencial, com suporte clínico</p>
+              <ul><li>chat com obstetrizes</li><li>consultas online</li><li>rastreio de saúde mental</li><li>painel completo para o RH</li></ul>
+              <p class="preco num">Preço Caju a partir de<b>R$ 9,45</b>por vida/mês</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="precos" data-b="5">
+      <div class="sp larga">
+        <div class="sp-esq">
+          <span class="olho">Preços</span>
+          <h2 class="sp-t">Quanto custa para o seu <span class="pill">cliente</span></h2>
+          <div class="calc-in">
+            <label class="campo" for="vidas">Número de vidas
+              <input id="vidas" type="number" min="1" step="1" value="300" inputmode="numeric">
+            </label>
+            <div class="campo">Plano
+              <div class="seg">
+                <label><input type="radio" name="plano" id="planoE" value="e"><span>Essencial</span></label>
+                <label><input type="radio" name="plano" id="planoC" value="c" checked><span>Cuidado</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="tabela-wrap">
+            <table>
+              <thead><tr><th>Faixa de vidas</th><th>Essencial mercado</th><th class="cj">Essencial Caju</th><th>Cuidado mercado</th><th class="cj">Cuidado Caju</th></tr></thead>
+              <tbody id="tabPrecos"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sp-dir" id="calcRes" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="slide" id="extras" data-b="5">
+      <div class="ed">
+        <span class="olho">Além dos planos</span>
+        <h2 class="ed-t">Serviços adicionais e o que é <span class="pill">exclusivo</span> da Caju</h2>
+        <hr>
+        <div class="ed-rows">
+          <div class="ed-l"><span class="k">Serviços adicionais · preço Caju</span>
+            <div class="v plista num">
+              <div><span>Roda de gestante presencial</span><b>R$ 4.000 por evento</b></div>
+              <div><span>Acolhimento a famílias enlutadas</span><b>R$ 1.350 por caso</b></div>
+              <div><span>Linha consultiva ao RH</span><b>R$ 1.080 por mês</b></div>
+              <div><span>Linha de base, com cartilhas e revisão de política</span><b>R$ 9.000</b></div>
+              <div><span>Relatório anual de impacto ESG</span><b>R$ 5.400 por ano</b></div>
+            </div>
+          </div>
+          <div class="ed-l exclusivo"><span class="k">Exclusivo para clientes Caju</span><p class="v"><span class="pill">10% abaixo do preço de mercado</span> em todas as faixas, nos dois planos, para solicitações até 31/12/2026.</p></div>
+          <div class="ed-l"><span class="k">Acima de 10.000 vidas</span><p class="v">Os valores por vida da tabela se mantêm, e a proposta personalizada pode incluir consultoria para RH e lideranças, rodas de conversa com psicólogas e palestras com a Mariana Rios.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" id="operacao" data-b="5">
+      <div class="ed">
+        <span class="olho">Como funciona a operação</span>
+        <h2 class="ed-t">Do interesse ao <span class="pill">contrato</span></h2>
+        <hr>
+        <div class="passos">
+          <div class="passo"><span class="passo-n">1</span><h3>Você indica</h3><p>Apresenta a Eva Maternidade e a oferta da Feirinha Caju ou da landing page da parceria.</p></div>
+          <div class="passo"><span class="passo-n">2</span><h3>Alguém preenche</h3><p>Dois caminhos: <b>você preenche</b> durante a conversa com o cliente ou <b>envia o link</b> para o RH preencher.</p></div>
+          <div class="passo"><span class="passo-n">3</span><h3>A Eva assume</h3><p>O contato entra no funil da Eva, que fala com o RH, envia o contrato em até 2 dias úteis e cuida de implantação e faturamento.</p></div>
+        </div>
+        <div class="eva-fica op-fica">
+          <div><span class="sp-rot">Suporte</span>
+          <p><b>Colaboradores:</b> pelo chat do app da Eva Maternidade.<br><b>RH:</b> contato@evamaternidade.com.br</p></div>
+          <div><span class="sp-rot">Dados de saúde</span>
+          <p><b>A Caju nunca vê dados de saúde.</b> Recebe só os dados cadastrais da empresa.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="pitch" data-b="6">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Pitch</span>
+          <h2 class="sp-t">O que dizer, em <span class="pill">uma frase</span></h2>
+          <p class="sp-lead">Escolha a dor que você ouviu.</p>
+          <div class="chips" id="pitchChips" role="tablist" aria-label="Dor"></div>
+        </div>
+        <div class="sp-dir">
+          <span class="sp-rot" id="pitchRot"></span>
+          <p class="sp-fala" id="pitchTxt"></p>
+          <button class="btn" data-copiar="pitchTxt">Copiar</button>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="abordagem" data-b="6">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Abordagem</span>
+          <h2 class="sp-t">Estrutura de <span class="pill">call</span></h2>
+          <ol class="call">
+            <li><span>Abra pelo contexto do cliente: renovação, expansão de benefícios ou pauta de pessoas.</span></li>
+            <li><span>Faça uma pergunta de diagnóstico, a partir das dores.</span></li>
+            <li><span>Conecte a resposta a um dado de impacto ou a um case.</span></li>
+            <li><span>Apresente a Eva Maternidade em uma frase.</span></li>
+            <li><span>Feche com o próximo passo: enviar o link da oferta ou agendar uma conversa com a Eva Maternidade.</span></li>
+          </ol>
+        </div>
+        <div class="sp-dir">
+          <span class="sp-rot">Perguntas de diagnóstico</span>
+          <p class="sp-fala menor" id="pergDiag1">“Uma pergunta rápida: hoje, como vocês dão suporte aos colaboradores que voltam da licença-maternidade?”</p>
+          <p class="sp-fala menor" id="pergDiag2">“Já aconteceu de vocês perderem talentos por causa disso?”</p>
+          <p class="nota">A segunda pergunta abre espaço para um dado ou um case. Depois, complete com outras perguntas a partir das dores que você ouvir.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="mensagem" data-b="6">
+      <div class="sp">
+        <div class="sp-esq">
+          <span class="olho">Depois da conversa</span>
+          <h2 class="sp-t">Mensagem pronta para <span class="pill">e-mail ou WhatsApp</span></h2>
+          <ol class="call">
+            <li><span>Use quando o cliente mostrou interesse ou pediu para receber por escrito.</span></li>
+            <li><span>Troque a pergunta inicial pela dor que você ouviu da conta.</span></li>
+            <li><span>Envie junto o link da oferta.</span></li>
+          </ol>
+        </div>
+        <div class="sp-dir">
+          <span class="sp-rot">Mensagem pronta · e-mail ou WhatsApp</span>
+          <p class="sp-fala menor" id="msgPronta">Oi, [nome]! Uma pergunta rápida: vocês têm perdido colaboradoras no primeiro ano depois da licença-maternidade? A Eva Maternidade, parceira do portal do RH da Caju, acompanha mulheres e homens da tentativa de engravidar até o retorno ao trabalho, e clientes Caju contratam com preço diferenciado. Posso te mandar o link da oferta?</p>
+          <button class="btn" data-copiar="msgPronta">Copiar</button>
+        </div>
+      </div>
+    </section>
+    <section class="slide" id="pratica" data-b="6" data-quiz="q5"></section>
+    <section class="slide" id="objecoes" data-b="7">
+      <div class="ed compacta">
+        <span class="olho">Objeções do RH</span>
+        <h2 class="ed-t">O que o RH costuma responder, e <span class="pill">como seguir</span></h2>
+        <hr>
+        <div class="ed-rows">
+          <div class="ed-l"><span class="k q"><span class="pill vm">"Já temos plano de saúde."</span></span><p class="v">A Eva Maternidade complementa o plano. Ela acompanha fases que o plano não acompanha de forma contínua: a tentativa de engravidar, o puerpério, o luto e o retorno ao trabalho.</p></div>
+          <div class="ed-l"><span class="k q"><span class="pill vm">"Isso é só para mulheres?"</span></span><p class="v">Não. Colaboradores homens têm jornada própria, e a parceira entra com login próprio por meio dele, mesmo trabalhando em outra empresa.</p></div>
+          <div class="ed-l"><span class="k q"><span class="pill vm">"Temos poucas gestantes."</span></span><p class="v">As jornadas vão além da gestação: tentantes, pais e parceiros, puerpério, luto e retorno ao trabalho. E o RH quase nunca sabe quantas pessoas estão nessas fases.</p></div>
+          <div class="ed-l"><span class="k q"><span class="pill vm">"E a LGPD?"</span></span><p class="v">O painel mostra só dados agregados. O RH não sabe quem está grávida, e a Caju não tem acesso a dados de saúde.</p></div>
+          <div class="ed-l"><span class="k q"><span class="pill vm">"Está caro."</span></span><p class="v">O Essencial com preço Caju começa em R$ 3,60 por vida/mês para empresas de até 500 vidas, sem custo para o colaborador. Use a calculadora e compare com o custo de perder uma colaboradora depois da licença.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio" id="perguntas" data-b="7">
+      <div class="sp larga">
+        <div class="sp-esq">
+          <span class="olho">Perguntas</span>
+          <h2 class="sp-t">Dúvidas do time da <span class="pill">Caju</span></h2>
+          <dl class="qa-l">
+            <div><dt>Qual é o mínimo para contratar?</dt><dd>20 vidas.</dd></div>
+            <div><dt>Quem preenche a página?</dt><dd>Você pode preencher durante a conversa com o cliente ou enviar o link para o RH. Depois do preenchimento, a Eva entra em contato e segue com o contrato.</dd></div>
+            <div><dt>Em quanto tempo sai o contrato?</dt><dd>Em até 2 dias úteis após a solicitação.</dd></div>
+            <div><dt>O colaborador paga algo?</dt><dd>Não.</dd></div>
+            <div><dt>Dá para começar no Essencial e mudar?</dt><dd>Sim, com upgrade para o Cuidado.</dd></div>
+            <div><dt>E contas acima de 10.000 vidas?</dt><dd>Agende uma conversa com a Eva Maternidade para uma proposta personalizada.</dd></div>
+            <div><dt>Até quando vale o preço Caju?</dt><dd>Para solicitações até 31/12/2026, conforme a landing page.</dd></div>
+          </dl>
+        </div>
+        <div class="sp-dir" id="cxPerguntas">
+          <span class="sp-rot">Sua pergunta</span>
+          <form id="perguntaForm" novalidate>
+            <label class="campo" for="perguntaTxt">Escreva a sua dúvida. Ela entra na FAQ do time da Caju.
+              <textarea id="perguntaTxt" maxlength="600"></textarea>
+            </label>
+            <div class="linha-btn"><button type="submit" class="btn" id="perguntaEnviar">Enviar pergunta</button><span class="nota" id="perguntaOk" aria-live="polite"></span></div>
+          </form>
+          <div id="perguntasHost">
+            <h3>Perguntas recebidas <span class="num" id="perguntasN">(0)</span></h3>
+            <div class="recebidas" id="perguntasLista"></div>
+          </div>
+          <div class="perg-envio">
+            <span class="sp-rot">Enviar para a Eva</span>
+            <div class="linha-btn">
+              <button type="button" class="btn" id="perguntaWhats">WhatsApp</button>
+              <button type="button" class="btn sec-claro" id="perguntaEmail">E-mail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide cheio hero-v" id="proximos" data-b="8">
+      <div class="hero">
+        <span class="olho">Próximos passos</span>
+        <h2 class="hero-t">A oferta entrou no ar na <span class="pill">segunda, 16/11</span> <span class="bola juca"><img src="img/juca-riso.png" alt=""></span></h2>
+        <p class="sub">Ela aparece na Feirinha Caju, no portal do RH. O link da landing page é o caminho para o RH solicitar o contrato ou falar com a Eva Maternidade.</p>
+        <div class="linha-btn" style="justify-content:center"><a class="capa-btn" href="https://caju.evamaternidade.com.br/" target="_blank" rel="noopener">Abrir a landing page</a><button class="contato-btn" data-contato>Dúvidas? Fale com a Eva</button></div>
+        <p class="fonte">As perguntas de hoje viram uma FAQ para o time da Caju · Dúvidas do RH: contato@evamaternidade.com.br</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="painel-contato" id="painelContato" role="dialog" aria-label="Fale com a Eva Maternidade" hidden>
+    <div class="top"><b>Fale com a Eva Maternidade</b><button class="fechar" id="contatoFechar" aria-label="Fechar">✕</button></div>
+    <p class="nota">Dúvidas sobre a oferta, um cliente ou a contratação? Fale direto com o time da Eva.</p>
+    <div class="canal"><span>E-mail</span><b id="contatoEmail">contato@evamaternidade.com.br</b>
+      <div class="linha-btn"><a class="btn" id="contatoMailto" href="mailto:contato@evamaternidade.com.br?subject=D%C3%BAvida%20-%20parceria%20Caju">Escrever e-mail</a><button class="btn sec" data-copiar="contatoEmail">Copiar</button></div></div>
+    <div class="canal" id="canalWhats" hidden><span>WhatsApp</span><b id="contatoWhatsTxt"></b>
+      <div class="linha-btn"><a class="btn" id="contatoWhats" target="_blank" rel="noopener">Abrir WhatsApp</a></div></div>
+  </div>
+
+  <footer class="base">
+    <button class="seta" id="ant" aria-label="Momento anterior">←</button>
+    <span class="cont-slide num" id="contSlide"></span>
+    <div class="prog" aria-hidden="true"><i id="progI"></i></div>
+    <button class="seguir" id="seguir" aria-pressed="true" hidden>Seguindo a apresentação</button>
+    <span class="status" id="status">Modo individual</span>
+    <button class="contato-btn" data-contato aria-controls="painelContato">Dúvidas? Fale com a Eva</button>
+    <button class="seta prox" id="prox" aria-label="Próximo momento">→</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- conteúdo ---------- */
+var BLOCOS=[
+  {n:"Início",t:"0 a 5 min"},{n:"Check-in",t:"5 a 10 min"},{n:"Dores e solução",t:"10 a 21 min"},
+  {n:"Cases",t:"21 a 29 min"},{n:"Impacto",t:"29 a 33 min"},{n:"Operação",t:"33 a 40 min"},
+  {n:"Pitch e prática",t:"40 a 50 min"},{n:"Perguntas",t:"50 a 58 min"},{n:"Próximos passos",t:"58 a 60 min"}
+];
+
+var QUIZ={
+  q1:{n:1,olho:"Check-in",p:"Quantas mulheres estão fora do mercado de trabalho 24 meses depois da licença-maternidade?",
+      o:["1 em cada 10","1 em cada 4","Quase metade","3 em cada 4"],c:2,
+      e:"Quase metade, segundo a FGV.",dor:"Mulheres não retornam da licença-maternidade"},
+  q2:{n:2,olho:"Check-in",p:"Uma colaboradora perde o bebê com 31 semanas de gestação. Qual é o direito dela?",
+      o:["Alguns dias de atestado médico","Duas semanas de repouso remunerado","Entra em licença-maternidade","Depende da política da empresa"],c:2,
+      e:"Ela entra em licença-maternidade, como em um parto; a duração segue a política da empresa. Muitos RHs não sabem responder a essa pergunta quando ela chega.",dor:"Luto gestacional invisível"},
+  q3:{n:3,olho:"Check-in",p:"Quantos pais têm sintomas de depressão no período perinatal?",
+      o:["1 em cada 100","1 em cada 50","1 em cada 10","1 em cada 4"],c:2,
+      e:"1 em cada 10, segundo meta-análise publicada no JAMA em 2010.",dor:"Homens fora da política de parentalidade"},
+  q4:{n:4,olho:"Check-in",p:"Quando o RH fica sabendo que uma colaboradora está tentando engravidar?",
+      o:["Antes de ela começar a tentar","Quando ela inicia um tratamento","Quando ela engravida","Na maioria das vezes, nunca"],c:3,
+      e:"Na maioria das vezes, nunca. A tentativa é uma fase invisível para a empresa.",dor:"RH sem dados sobre o tema"},
+  q5:{olho:"Prática · cenário fictício",p:"Qual dor você ouviu?",
+      cen:"Na conversa de renovação, o RH de uma empresa de 800 vidas, com 60% de mulheres, comenta: \"Este ano, três analistas pediram demissão poucos meses depois de voltar da licença.\"",
+      o:["Luto gestacional invisível","Mulheres não retornam da licença-maternidade","Custo imprevisível","Homens fora da política de parentalidade"],c:1,
+      e:"Turnover após a licença. Pitch: \"Vocês têm perdido mulheres no primeiro ano depois da licença? Em um cliente, o turnover pós-licença era de 50%. Entre as colaboradoras acompanhadas pela Eva Maternidade, a retenção foi de 100%.\" Próximo passo: enviar o link da oferta. Para 800 vidas, o preço Caju fica em R$ 2.520 por mês no Essencial ou R$ 7.920 por mês no Cuidado.",dor:null}
+};
+
+var DORES=[
+  {n:"Mulheres não retornam da licença-maternidade",c:["Mulheres ","não retornam"," da licença-maternidade"],img:"img/jornada-retorno.jpg",id:"Turnover alto ou perdas no primeiro ano após a volta.",im:"Custo de substituição e perda de talentos.",ev:"Acompanhamento contínuo e jornada de retorno ao trabalho. No Sicredi, a retenção entre as acompanhadas chegou a 100%."},
+  {n:"Liderança não sabe conduzir o retorno",c:["Gestor ","não sabe conduzir"," a volta"],img:"img/juca-oculos.png",juca:1,id:"O RH relata conflitos ou insegurança dos gestores.",im:"Retorno difícil e pedidos de demissão.",ev:"A jornada de retorno prepara a colaboradora com antecedência, e RH e lideranças recebem orientação para esse momento."},
+  {n:"Luto gestacional invisível",c:["Luto gestacional ","invisível",""],img:"img/jornada-mae-de-anjo.jpg",id:"RH sem política ou protocolo para perda.",im:"Afastamentos sem acompanhamento.",ev:"Jornada Mãe de anjo, com psicólogas perinatais especializadas em luto, e orientação ao RH sobre direitos e retorno."},
+  {n:"Saúde mental da família sem rastreio",c:["Saúde mental ","sem rastreio",""],img:"img/jornada-puerperio.jpg",id:"Afastamentos por saúde mental ligados à chegada de filhos.",im:"Afastamentos que poderiam ser evitados.",ev:"Rastreio de ansiedade, depressão e burnout parental em todas as jornadas, para mulheres e homens."},
+  {n:"Homens fora da política de parentalidade",c:["Pais ","fora da política",""],img:"img/jornada-pai.jpg",id:"Benefícios pensados só para mães.",im:"Adesão baixa e política incompleta.",ev:"Jornada para pais e parceiros. A parceira do colaborador entra com login próprio."},
+  {n:"Custo imprevisível",c:["Custo ","imprevisível",""],img:"img/juca-pisca.png",juca:1,id:"Sinistralidade alta no plano de saúde.",im:"Orçamento de benefícios sem controle.",ev:"Preço fixo por vida/mês e acompanhamento contínuo com obstetrizes, como complemento ao plano de saúde."},
+  {n:"RH sem dados sobre o tema",c:["RH ","sem dados",""],img:"img/jornada-tentante.jpg",id:"Ninguém sabe quantas pessoas estão gestantes ou de licença.",im:"Decisões sem base.",ev:"Painel do RH com adesão, engajamento e distribuição por fase da jornada, sempre em dados agregados."}
+];
+
+var PITCHES=[
+  {n:"Geral",t:"\"Quase metade das mulheres que tiram licença-maternidade está fora do mercado de trabalho dois anos depois. A Eva Maternidade acompanha mulheres e homens da tentativa de engravidar até o retorno ao trabalho, com app, obstetrizes e um painel para o RH, e os clientes Caju contratam com preço diferenciado.\""},
+  {n:"Turnover",t:"\"Vocês têm perdido mulheres no primeiro ano depois da licença? Em um cliente, o turnover pós-licença era de 50%. Entre as colaboradoras acompanhadas pela Eva Maternidade, a retenção foi de 100%.\""},
+  {n:"Retorno e liderança",t:"\"O retorno da licença é o momento em que a empresa mais perde mulheres, e a Eva Maternidade prepara a colaboradora e orienta os gestores.\""},
+  {n:"Luto",t:"\"Se uma colaboradora perdesse um bebê amanhã, o RH saberia como agir? A Eva Maternidade tem uma jornada dedicada ao luto gestacional e neonatal.\""},
+  {n:"Saúde mental",t:"\"Uma em cada quatro mães brasileiras tem sintomas de depressão no pós-parto, e um em cada dez pais passa por isso entre a gestação e o primeiro ano do bebê. A Eva Maternidade rastreia ansiedade, depressão e burnout parental em todas as jornadas.\""},
+  {n:"Pais",t:"\"A política de parentalidade de vocês inclui os pais? Na Eva Maternidade, os colaboradores homens têm uma jornada própria, e a parceira entra com login próprio, mesmo trabalhando em outra empresa.\""},
+  {n:"Dados",t:"\"Hoje o RH sabe quantas pessoas estão tentando engravidar, gestantes ou de licença? O painel mostra isso em dados agregados, sem expor ninguém.\""}
+];
+
+var FAIXAS=[
+  {r:"Até 500",max:500,em:4,ec:3.6,cm:12,cc:10.8},
+  {r:"501 a 2.000",max:2000,em:3.5,ec:3.15,cm:11,cc:9.9},
+  {r:"2.001 a 10.000",max:10000,em:3,ec:2.7,cm:10.5,cc:9.45},
+  {r:"Acima de 10.000",max:Infinity,em:2.5,ec:2.5,cm:10,cc:10}
+];
+
+/* ---------- utilidades ---------- */
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function brl(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+/* ---------- estado ---------- */
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var atual=0;
+var isHost=false;
+var st={on:false,slide:null};
+/* ---------- placar ao vivo e perguntas: serviço eva-treino (Cloud Run) ---------- */
+var API="https://eva-treino-386744499912.us-central1.run.app";
+var TURMA=(function(){
+  var t=(new URLSearchParams(location.search).get("turma")||"").toLowerCase();
+  if(/^[a-z0-9-]{1,40}$/.test(t))return t;
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());}catch(e){return "geral";}
+})();
+var CID=ls("eva-caju-cid");
+if(typeof CID!=="string"||!/^[a-z0-9]{8,40}$/.test(CID)){CID=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,24);ls("eva-caju-cid",CID);}
+var meus=ls("eva-caju-votos-"+TURMA)||{}; if(typeof meus!=="object"||Array.isArray(meus))meus={};
+var placar=null,aoVivo=false,pendentes={};
+var seguir=true;
+var quizUI={};
+var MASC={n:"img/juca-sorriso.png",ok:"img/juca-riso.png",nao:"img/juca-pisca.png",cool:"img/juca-oculos.png"};
+var festejado={};
+var revLocal={};
+
+/* ---------- navegação ---------- */
+function ir(i,remoto){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  atual=i;
+  document.body.classList.toggle("na-capa",i===0);
+  if(i===0)setTimeout(largRot,0);
+  slides.forEach(function(s,k){s.classList.toggle("ativo",k===i);});
+  var b=+slides[i].dataset.b;
+  [].forEach.call($("blocos").children,function(btn,k){btn.setAttribute("aria-current",k===b?"true":"false");});
+  $("blocoAtual").textContent=BLOCOS[b].n;
+  $("tempo").textContent=BLOCOS[b].t;
+  $("contSlide").textContent=(i+1)+" / "+slides.length;
+  $("progI").style.width=((i+1)/slides.length*100)+"%";
+  $("ant").disabled=i===0; $("prox").disabled=i===slides.length-1;
+  if(location.hash!=="#"+slides[i].id){try{history.replaceState(null,"","#"+slides[i].id);}catch(e){location.hash=slides[i].id;}}
+  if(!remoto){
+    if(isHost&&st.on){st.slide=slides[i].id;gravarEstado();}
+    else if(!isHost&&st.on&&seguir&&st.slide&&st.slide!==slides[i].id){seguir=false;pintarSeguir();}
+  }
+  var q=slides[i].dataset.quiz; if(q)pintarQuiz(q);
+}
+function irId(id,remoto){var k=slides.findIndex(function(s){return s.id===id;});if(k>=0&&k!==atual)ir(k,remoto);}
+
+BLOCOS.forEach(function(b,k){
+  var btn=el("button",null,b.n);
+  btn.addEventListener("click",function(){ir(slides.findIndex(function(s){return +s.dataset.b===k;}));});
+  $("blocos").appendChild(btn);
+});
+$("ant").addEventListener("click",function(){ir(atual-1);});
+$("prox").addEventListener("click",function(){ir(atual+1);});
+document.addEventListener("keydown",function(e){
+  var t=e.target.tagName;
+  if(t==="INPUT"||t==="TEXTAREA"||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();ir(atual+1);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();ir(atual-1);}
+});
+window.addEventListener("hashchange",function(){irId(location.hash.slice(1));});
+
+/* ---------- quiz ---------- */
+function revelado(q){return !!revLocal[q];}
+function contar(q){
+  if(!placar||!placar[q])return null;
+  var c=placar[q].slice(),p=pendentes[q];
+  /* voto ainda não refletido pelo servidor: mostra já, sem esperar a próxima consulta */
+  if(p){if(p.de!=null&&c[p.de]>0)c[p.de]--;c[p.para]++;}
+  return {c:c,total:c.reduce(function(a,b){return a+b;},0)};
+}
+function montarQuiz(q){
+  var d=QUIZ[q],sec=document.querySelector('[data-quiz="'+q+'"]');
+  var qz=el("div","qz"),esq=el("div","qz-esq"),dir=el("div","qz-dir");
+  esq.appendChild(el("span","olho",d.olho));
+  if(d.cen)esq.appendChild(el("p","qz-cen",d.cen));
+  esq.appendChild(el("h2","qz-p"+(d.cen?" menor":""),d.p));
+  var pe=el("div","qz-pe"),masc=document.createElement("img");
+  masc.className="qz-masc";masc.alt="";masc.src=MASC.n;
+  var lado=el("div","qz-lado"),info=el("span","nota"),btn=el("button","btn","Revelar resposta");
+  btn.hidden=true;
+  btn.addEventListener("click",function(){revLocal[q]=true;pintarQuiz(q);});
+  lado.appendChild(info);lado.appendChild(btn);pe.appendChild(masc);pe.appendChild(lado);esq.appendChild(pe);
+  var lista=el("div","quiz"),ops=[];
+  d.o.forEach(function(txt,i){
+    var b=el("button","opc");
+    var barra=el("span","barra"),letra=el("span","letra","ABCD"[i]),t=el("span","txt",txt),cont=el("span","cont num");
+    b.appendChild(barra);b.appendChild(letra);b.appendChild(t);b.appendChild(cont);
+    (function(k){b.addEventListener("click",function(){votar(q,k);});})(i);
+    lista.appendChild(b);ops.push({b:b,barra:barra,cont:cont});
+  });
+  dir.appendChild(lista);
+  var ex=el("div","fb"),tit=el("b");ex.hidden=true;
+  ex.appendChild(tit);ex.appendChild(el("p",null,d.e));
+  if(d.dor)ex.appendChild(el("span","tag","Dor ligada: "+d.dor));
+  dir.appendChild(ex);
+  qz.appendChild(esq);qz.appendChild(dir);sec.appendChild(qz);
+  quizUI[q]={ops:ops,info:info,btn:btn,ex:ex,tit:tit,masc:masc,dir:dir};
+}
+function pintarQuiz(q){
+  var ui=quizUI[q],d=QUIZ[q]; if(!ui)return;
+  var rev=revelado(q);
+  ui.dir.classList.toggle("rev",rev);
+  var cc=contar(q),meu=meus[q];
+  ui.ops.forEach(function(o,i){
+    o.b.classList.toggle("certa",rev&&i===d.c);
+    o.b.classList.toggle("minha",meu===i);
+    o.b.classList.toggle("errada",rev&&meu===i&&i!==d.c);
+    o.b.disabled=rev;
+    var pct=cc&&cc.total?Math.round(cc.c[i]/cc.total*100):0;
+    o.barra.style.width=pct+"%";
+    o.cont.textContent=cc&&cc.total?cc.c[i]+" · "+pct+"%":"";
+  });
+  ui.btn.hidden=rev; ui.btn.disabled=false;
+  var era=ui.ex.hidden; ui.ex.hidden=!rev;
+  var src=rev?MASC.ok:MASC.n;
+  if(ui.masc.getAttribute("src")!==src){ui.masc.src=src;ui.masc.classList.remove("pula");void ui.masc.offsetWidth;ui.masc.classList.add("pula");}
+  if(rev){ui.ex.className="fb";ui.tit.textContent="Resposta: "+"ABCD"[d.c]+" · "+d.o[d.c];}
+  if(era&&rev&&slides[atual].dataset.quiz===q){
+    try{ui.ex.scrollIntoView({block:"nearest"});}catch(e){}
+    if(!festejado[q]){festejado[q]=1;confete();}
+  }
+  var tot=cc?cc.total:0;
+  ui.info.textContent=aoVivo?(tot===1?"1 resposta":tot+" respostas"):(meu!=null?"Resposta registrada neste aparelho.":"");
+  ui.info.hidden=!ui.info.textContent;
+}
+function pintarTodos(){Object.keys(quizUI).forEach(pintarQuiz);}
+function votar(q,i){
+  if(revelado(q))return;
+  if(meus[q]===i)return;
+  var de=meus[q];
+  meus[q]=i; ls("eva-caju-votos-"+TURMA,meus);
+  if(placar){var p=pendentes[q];pendentes[q]={de:p?p.de:(de==null?null:de),para:i};}
+  pintarQuiz(q);
+  postar("voto",{q:q,o:i}).then(function(){atualizar();}).catch(function(){});
+}
+function postar(rota,dados){
+  if(!API||API.indexOf("__")===0)return Promise.reject(new Error("sem API"));
+  dados.turma=TURMA; dados.cid=CID;
+  return fetch(API+"/"+rota,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+}
+var consultando=false;
+function atualizar(){
+  if(consultando||!API||API.indexOf("__")===0)return;
+  consultando=true;
+  fetch(API+"/estado?turma="+encodeURIComponent(TURMA)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      placar=d.placar||{}; pendentes={}; aoVivo=true;
+      if(Array.isArray(d.perguntas)){recebidas=d.perguntas.slice();pintarRecebidas();}
+      pintarStatus(); pintarTodos();
+    })
+    .catch(function(){aoVivo=false;pintarStatus();})
+    .then(function(){consultando=false;});
+}
+function pintarStatus(){$("status").textContent=aoVivo?"Ao vivo":"Modo individual";}
+function ciclo(){
+  if(!document.hidden)atualizar();
+  var s=slides[atual],perto=s&&(s.dataset.quiz||s.id==="perguntas");
+  setTimeout(ciclo,perto?3000:15000);
+}
+Object.keys(QUIZ).forEach(montarQuiz);
+
+/* ---------- capa ---------- */
+var ROT=[["Sua","política de parentalidade"],["Seu","cuidado materno"],["Seu","cuidado paterno"],["Sua","volta ao trabalho"],["Sua","saúde mental"],["Sua","rede de apoio"],["Sua","retenção de talentos"]],rotI=0;
+function largRot(){var r=$("rot"),p=$("rotPal");r.style.width=p.offsetWidth+"px";}
+function girar(){
+  if(atual!==0||document.hidden)return;
+  var p=$("rotPal");p.classList.add("sai");
+  setTimeout(function(){
+    rotI=(rotI+1)%ROT.length;
+    $("rotPos").textContent=ROT[rotI][0];p.textContent=ROT[rotI][1];
+    p.classList.remove("sai");p.classList.add("pre");largRot();
+    void p.offsetWidth;p.classList.remove("pre");
+  },380);
+}
+setInterval(girar,2400);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(largRot);
+window.addEventListener("resize",largRot);
+$("btnIniciar").addEventListener("click",function(){ir(1);});
+
+/* ---------- confete ---------- */
+function confete(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=$("confete"),x=c.getContext("2d"),W=c.width=c.clientWidth,H=c.height=c.clientHeight;
+  var cores=["#D52F3E","#B8E772","#FF7500","#F3C5C9","#1A260C"],ps=[],i,t0=performance.now();
+  for(i=0;i<140;i++)ps.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*15-4,s:Math.random()*9+5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cores[i%cores.length],o:i%3===0});
+  (function quadro(t){
+    var dt=t-t0;x.clearRect(0,0,W,H);
+    ps.forEach(function(p){p.vy+=.42;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-dt/2400);
+      if(p.o){x.beginPath();x.arc(0,0,p.s/2,0,6.283);x.fill();}else x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);
+      x.restore();});
+    if(dt<2400)requestAnimationFrame(quadro);else x.clearRect(0,0,W,H);
+  })(t0);
+}
+
+/* ---------- dores ---------- */
+var dorBtns=[];
+function mostrarDor(k){
+  dorBtns.forEach(function(b,i){b.setAttribute("aria-selected",i===k?"true":"false");});
+  var d=DORES[k],det=$("dorDet");det.textContent="";
+  var w=el("div","sp-in troca");
+  w.appendChild(el("span","sp-rot","Dor do RH"));
+  w.appendChild(el("h3","sp-h",d.n));
+  [["Como o CS identifica",d.id,""],["Impacto para a empresa",d.im,""],["Como a Eva Maternidade responde",d.ev," eva"]].forEach(function(p){
+    var b=el("div","dd"+p[2]);b.appendChild(el("span",null,p[0]));b.appendChild(el("p",null,p[1]));w.appendChild(b);
+  });
+  det.appendChild(w);
+}
+DORES.forEach(function(d,k){
+  var b=el("button","dcard");b.setAttribute("role","tab");b.style.setProperty("--i",k);
+  b.setAttribute("aria-label",d.n);
+  var bo=el("span","bola"+(d.juca?" juca":""));var im=document.createElement("img");im.src=d.img;im.alt="";bo.appendChild(im);b.appendChild(bo);
+  var t=el("span","t");t.appendChild(document.createTextNode(d.c[0]));t.appendChild(el("span","pill",d.c[1]));t.appendChild(document.createTextNode(d.c[2]));b.appendChild(t);
+  b.addEventListener("click",function(){mostrarDor(k);});
+  $("doresLista").appendChild(b);dorBtns.push(b);
+});
+(function(){var c=el("div","dcard dica");c.style.setProperty("--i",7);var im=document.createElement("img");im.src="img/juca-sorriso.png";im.alt="";c.appendChild(im);c.appendChild(el("span","t","Clique em uma dor para ver o que responder."));$("doresLista").appendChild(c);})();
+mostrarDor(0);
+
+/* ---------- pitch ---------- */
+function mostrarPitch(k){
+  [].forEach.call($("pitchChips").children,function(b,i){b.setAttribute("aria-selected",i===k?"true":"false");});
+  $("pitchTxt").textContent=PITCHES[k].t;
+  $("pitchRot").textContent=k===0?"Elevator pitch":"Pitch · "+PITCHES[k].n;
+  var pt=$("pitchTxt");pt.classList.remove("troca");void pt.offsetWidth;pt.classList.add("troca");
+}
+PITCHES.forEach(function(p,k){var b=el("button",null,p.n);b.setAttribute("role","tab");b.addEventListener("click",function(){mostrarPitch(k);});$("pitchChips").appendChild(b);});
+mostrarPitch(0);
+
+[].forEach.call(document.querySelectorAll("[data-copiar]"),function(b){
+  b.addEventListener("click",function(){
+    var txt=$(b.dataset.copiar).textContent.replace(/^"|"$/g,"");
+    var ok=function(m){var o=b.textContent;b.textContent=m;setTimeout(function(){b.textContent=o;},1600);};
+    try{navigator.clipboard.writeText(txt).then(function(){ok("Copiado");},function(){ok("Selecione e copie o texto");});}catch(e){ok("Selecione e copie o texto");}
+  });
+});
+
+/* ---------- contato ---------- */
+var WHATS="5511926937033"; /* número com DDI e DDD, só dígitos, ex.: 5511999999999 */
+if(WHATS){$("canalWhats").hidden=false;$("contatoWhatsTxt").textContent="+"+WHATS;$("contatoWhats").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá! Sou da Caju e tenho uma dúvida sobre a parceria com a Eva Maternidade.");}
+function abrirContato(){var p=$("painelContato");p.hidden=!p.hidden;}
+[].forEach.call(document.querySelectorAll("[data-contato]"),function(b){b.addEventListener("click",abrirContato);});
+$("contatoFechar").addEventListener("click",function(){$("painelContato").hidden=true;});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("painelContato").hidden=true;});
+
+/* ---------- painel do RH animado ---------- */
+(function(){
+  var V="#D52F3E",L="#FF7500",T="#1A260C",G="#2E7D32",LI="#B8E772",C="#C9C2B8";
+  var MESES=["jan/25","fev/25","mar/25","abr/25","mai/25","jun/25"];
+  var TELAS=[
+    {t:"RH & Retenção",s:"Retenção, turnover, absenteísmo e percepção do benefício",k:[["91%","Retenção de gestantes","+12pp no período"],["94%","Retorno de maternidade","+3pp no período"],["0,8%","Turnover no grupo Eva","−0,7pp no período"],["3,2 dias","Absenteísmo","−1,4 dia no período"],["82","NPS do benefício","+7 pts no período"]]},
+    {t:"Turnover mensal",s:"Usuárias do benefício contra a média geral da empresa",ln:{max:2.5,tk:[0,0.5,1,1.5,2,2.5],suf:"%",a:[1.5,1.4,1.2,1.0,0.9,0.8],b:[2.5,2.4,2.3,2.2,2.2,2.1]}},
+    {t:"Absenteísmo mensal",s:"Dias de afastamento por colaboradora",ln:{max:6,tk:[0,2,4,6],suf:"",a:[4.6,4.3,4.0,3.7,3.4,3.2],b:[5.1,5.0,4.9,4.8,4.7,4.6]}},
+    {t:"Colaboradoras por fase",s:"342 com jornada ativa",ro:{n:"342",l:"jornadas ativas",sg:[["Tentante",25,L],["Gestante",40,V],["Puérpera",29,T],["Acolhimento",6,LI]]}},
+    {t:"Motivos de afastamento",s:"1.094 dias no período",ro:{n:"1.094",l:"dias",sg:[["Consultas pré-natal",37,V],["Saúde gestacional",24,L],["Saúde mental",20,T],["Cuidado com o bebê",11,LI],["Outros",8,C]]}},
+    {t:"Licenças-maternidade",s:"94% de retorno entre as encerradas",ro:{n:"94%",l:"de retorno",sg:[["Retornaram",75,G],["Não retornaram",5,V],["Em licença",20,C]]}},
+    {t:"Retenção por jornada",s:"Permanência das colaboradoras em cada fase",br:[["Tentante",88],["Gestante",91],["Puérpera",87],["Acolhimento",82]]},
+    {t:"NPS & Satisfação",s:"Percepção do benefício pelas colaboradoras",nps:1},
+    {t:"Métricas de RH",s:"Variação em relação ao período anterior",k4:[["2,1%","Turnover geral","% ao mês, empresa toda","−0,4pp"],["0,8%","Turnover no grupo Eva","usuárias ativas do benefício","−0,7pp"],["87%","Permanência pós-bebê","na empresa 1 ano após o parto","+9pp"],["−24%","Presenteísmo","presente, mas com produtividade afetada","+6pp"]]}
+  ];
+  var NS="http://www.w3.org/2000/svg";
+  function sv(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+  function num(v,suf){return String(v).replace(".",",")+suf;}
+  function leg(itens){var d=el("div","pn-leg");itens.forEach(function(it){var s=el("span");var i=el("i",it[2]?"tr":null);if(it[2]){i.style.color=it[1];}else i.style.background=it[1];s.appendChild(i);s.appendChild(document.createTextNode(it[0]));d.appendChild(s);});return d;}
+  function linhas(c,d){
+    var W=420,H=230,x0=38,x1=W-34,y0=14,y1=H-28;
+    var svg=sv("svg",{viewBox:"0 0 "+W+" "+H,"class":"pn-svg",preserveAspectRatio:"xMidYMid meet"});
+    function X(i){return x0+(x1-x0)*i/5;} function Y(v){return y1-(y1-y0)*v/d.max;}
+    d.tk.forEach(function(t){sv("line",{x1:x0,x2:x1,y1:Y(t),y2:Y(t),"class":"gr"},svg);var tx=sv("text",{x:x0-8,y:Y(t)+4,"text-anchor":"end"},svg);tx.textContent=num(t,d.suf);});
+    MESES.forEach(function(m,i){var tx=sv("text",{x:X(i),y:H-8,"text-anchor":"middle"},svg);tx.textContent=m;});
+    function pts(a){return a.map(function(v,i){return X(i)+","+Y(v);});}
+    sv("path",{d:"M"+X(0)+","+y1+" L"+pts(d.a).join(" L")+" L"+X(5)+","+y1+" Z",fill:LI,"fill-opacity":".55","class":"ar"},svg);
+    sv("path",{d:"M"+pts(d.b).join(" L"),stroke:V,"class":"ln b",pathLength:1},svg);
+    sv("path",{d:"M"+pts(d.a).join(" L"),stroke:G,"class":"ln",pathLength:1},svg);
+    [[d.a,G],[d.b,V]].forEach(function(z){z[0].forEach(function(v,i){sv("circle",{cx:X(i),cy:Y(v),r:3.2,fill:i===5?z[1]:"#fff",stroke:z[1],"stroke-width":2,"class":"pt"},svg);});
+      var tx=sv("text",{x:X(5)+8,y:Y(z[0][5])+4,fill:z[1],"class":"vl"},svg);tx.style.fill=z[1];tx.textContent=num(z[0][5],d.suf);});
+    c.appendChild(leg([["Grupo Eva",G],["Média da empresa",V,1]]));
+    var w=el("div");w.style.cssText="flex:1;min-height:0;display:flex";w.appendChild(svg);c.appendChild(w);c.style.justifyContent="flex-start";c.style.gap="8px";
+  }
+  function rosca(c,d){
+    var w=el("div","pn-rosca"),r=70,C2=2*Math.PI*r,svg=sv("svg",{viewBox:"0 0 200 200"});
+    sv("circle",{cx:100,cy:100,r:r,fill:"none",stroke:"#F3EFEA","stroke-width":22},svg);
+    var ac=0,segs=[];
+    d.sg.forEach(function(g,i){var len=C2*g[1]/100;var ci=sv("circle",{cx:100,cy:100,r:r,stroke:g[2],"class":"sg","stroke-dasharray":"0 "+C2,transform:"rotate("+(-90+ac*3.6)+" 100 100)"},svg);ci.style.transitionDelay=(0.2+i*0.18)+"s";segs.push([ci,Math.max(0,len-1.5),C2]);ac+=g[1];});
+    var n=sv("text",{x:100,y:104,"class":"n"},svg);n.textContent=d.n;var l=sv("text",{x:100,y:122,"class":"l"},svg);l.textContent=d.l;
+    w.appendChild(svg);w.appendChild(leg(d.sg.map(function(g){return [g[0],g[2]];})));c.appendChild(w);
+    return function(on){segs.forEach(function(s){s[0].setAttribute("stroke-dasharray",(on?s[1]:0)+" "+s[2]);});};
+  }
+  function barras(c,d){
+    var w=el("div","pn-barras"),fs=[];
+    d.forEach(function(b,i){var r=el("div","br");r.appendChild(el("span",null,b[0]));var t=el("span","tr"),f=el("i");f.style.setProperty("--i",i);t.appendChild(f);r.appendChild(t);w.appendChild(r);fs.push([f,b[1]]);});
+    var e=el("div","pn-eixo");e.appendChild(el("span"));var g=el("div");[0,20,40,60,80,100].forEach(function(v){g.appendChild(el("span",null,v+"%"));});e.appendChild(g);w.appendChild(e);
+    c.appendChild(leg([["Retenção",V]]));c.appendChild(w);c.style.gap="14px";
+    return function(on){fs.forEach(function(f){f[0].style.width=on?f[1]+"%":"0";});};
+  }
+  function nps(c){
+    var w=el("div","pn-nps");
+    w.innerHTML='<div class="big"><b data-cnt="82">82</b><span>NPS</span></div><div class="bar"><i style="background:'+G+'"></i><i style="background:'+T+'"></i><i style="background:'+V+'"></i></div>';
+    w.appendChild(leg([["Promotores 86%",G],["Neutros 10%",T],["Detratores 4%",V]]));
+    var sub=el("div","sub");sub.innerHTML='<div><span>CSAT</span><b>4,7</b><small>/5</small> <span class="pn-var">+0,3 pts</span></div><div><span>eNPS</span><b>+41</b> <span class="pn-var">+13 pts</span></div>';
+    w.appendChild(sub);c.appendChild(w);
+    var is=w.querySelectorAll(".bar i");
+    return function(on){[86,10,4].forEach(function(v,i){is[i].style.width=on?v+"%":"0";});};
+  }
+  function kpis(c,d,quatro){
+    var g=el("div","pn-kpis"+(quatro?" c4":""));
+    d.forEach(function(k,i){var b=el("div","k");b.style.setProperty("--i",i);var v=el("b",null,k[0]);v.setAttribute("data-cnt",k[0]);b.appendChild(v);b.appendChild(el("span",null,k[1]));b.appendChild(el("small",null,k[2]));if(k[3])b.appendChild(el("span","pn-var",k[3]));g.appendChild(b);});
+    c.appendChild(g);
+  }
+  function contar(tela){
+    [].forEach.call(tela.querySelectorAll("[data-cnt]"),function(e){
+      var f=e.getAttribute("data-cnt"),m=f.match(/^([−+-]?)(\d+(?:,\d+)?)(.*)$/);if(!m){e.textContent=f;return;}
+      var alvo=parseFloat(m[2].replace(",",".")),dec=(m[2].split(",")[1]||"").length,t0=performance.now(),dur=1100;
+      (function q(t){var p=Math.min(1,(t-t0)/dur);p=1-Math.pow(1-p,3);e.textContent=m[1]+(alvo*p).toFixed(dec).replace(".",",")+m[3];if(p<1&&tela.classList.contains("vis"))requestAnimationFrame(q);else e.textContent=f;})(t0);
+    });
+  }
+  var box=$("pnTelas"),pts=$("pnPontos"),telas=[],anim=[],cur=-1,timer=null,pausa=false,reduz=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  TELAS.forEach(function(d,i){
+    var t=el("div","pn-tela"),h=el("div","pn-h");h.appendChild(el("h4",null,d.t));h.appendChild(el("p",null,d.s));t.appendChild(h);
+    var c=el("div","pn-corpo");t.appendChild(c);var a=null;
+    if(d.k)kpis(c,d.k);else if(d.k4)kpis(c,d.k4,true);else if(d.ln)linhas(c,d.ln);else if(d.ro)a=rosca(c,d.ro);else if(d.br)a=barras(c,d.br);else if(d.nps)a=nps(c);
+    box.appendChild(t);telas.push(t);anim.push(a);
+    var b=el("button");b.setAttribute("role","tab");b.setAttribute("aria-label",d.t);b.addEventListener("click",function(){mostrar(i);reiniciar();});pts.appendChild(b);
+  });
+  function mostrar(i){
+    if(i===cur)return;
+    telas.forEach(function(t,k){
+      if(k===i)return;
+      if(t.classList.contains("vis")){t.classList.remove("vis");t.classList.add("sai");setTimeout(function(){t.classList.remove("sai","on");if(anim[k])anim[k](false);},500);}
+    });
+    var t=telas[i];t.classList.remove("on","sai");if(anim[i])anim[i](false);void t.offsetWidth;t.classList.add("vis");
+    setTimeout(function(){t.classList.add("on");if(anim[i])anim[i](true);contar(t);},60);
+    [].forEach.call(pts.children,function(b,k){b.setAttribute("aria-selected",k===i?"true":"false");});
+    cur=i;
+  }
+  function ativo(){return $("painel").classList.contains("ativo");}
+  function passo(){if(!pausa&&ativo())mostrar((cur+1)%telas.length);}
+  function reiniciar(){clearInterval(timer);timer=setInterval(passo,3500);}
+  var pn=$("pn");
+  var era=false;
+  setInterval(function(){var a=$("painel").classList.contains("ativo");if(a&&!era){cur=-1;telas.forEach(function(t,k){t.classList.remove("vis","on","sai");if(anim[k])anim[k](false);});mostrar(0);reiniciar();}era=a;},300);
+  mostrar(0);reiniciar();
+})();
+
+[].forEach.call(document.querySelectorAll(".chips-l"),function(u){[].forEach.call(u.children,function(li,k){li.style.setProperty("--k",k);});});
+/* ---------- preços ---------- */
+FAIXAS.forEach(function(f){
+  var tr=el("tr");
+  [f.r,brl(f.em),brl(f.ec),brl(f.cm),brl(f.cc)].forEach(function(v,i){var td=el("td",(i===2||i===4)?"cj":null,v);tr.appendChild(td);});
+  $("tabPrecos").appendChild(tr);
+});
+function faixaDe(n){for(var i=0;i<FAIXAS.length;i++)if(n<=FAIXAS[i].max)return i;return FAIXAS.length-1;}
+function calcular(n,plano){
+  var i=faixaDe(n),f=FAIXAS[i];
+  var caju=plano==="e"?f.ec:f.cc,merc=plano==="e"?f.em:f.cm;
+  return {i:i,faixa:f.r,caju:caju,merc:merc,mesCaju:n*caju,mesMerc:n*merc,eco:n*(merc-caju)};
+}
+function pintarCalc(){
+  var n=parseInt($("vidas").value,10),plano=$("planoE").checked?"e":"c",box=$("calcRes");
+  box.textContent="";
+  [].forEach.call($("tabPrecos").children,function(tr){tr.classList.remove("ativa");});
+  if(!(n>0)){box.appendChild(el("p","sp-fala menor","Informe o número de vidas da empresa."));return;}
+  if(n<20){box.appendChild(el("span","sp-rot","Abaixo do mínimo"));box.appendChild(el("p","sp-fala menor","A oferta vale para empresas com 20 vidas ou mais."));return;}
+  var r=calcular(n,plano);
+  $("tabPrecos").children[r.i].classList.add("ativa");
+  box.appendChild(el("span","sp-rot",(plano==="e"?"Essencial":"Cuidado")+" · faixa "+r.faixa.toLowerCase()));
+  var tot=el("div","num");tot.appendChild(el("div","calc-total",brl(r.mesCaju)));tot.appendChild(el("p",null,"por mês com preço Caju, para "+n.toLocaleString("pt-BR")+" vidas"));box.appendChild(tot);
+  var res=el("div","res num");
+  function linha(rot,val){var l=el("div","l");l.appendChild(el("span",null,rot));l.appendChild(el("b",null,val));res.appendChild(l);}
+  linha("Preço Caju por vida/mês",brl(r.caju));
+  linha("Preço de mercado por mês",brl(r.mesMerc));
+  if(r.eco>0.005){linha("Economia por mês",brl(r.eco));linha("Economia em 12 meses",brl(r.eco*12));}
+  box.appendChild(res);
+  if(r.i===3)box.appendChild(el("p","nota","Acima de 10.000 vidas: agende uma conversa com a Eva Maternidade. A proposta é personalizada e pode incluir consultoria para RH e lideranças, rodas de conversa com psicólogas e palestras com a Mariana Rios."));
+}
+$("vidas").addEventListener("input",pintarCalc);
+$("planoE").addEventListener("change",pintarCalc);
+$("planoC").addEventListener("change",pintarCalc);
+pintarCalc();
+
+/* ---------- perguntas: lista na página + envio por WhatsApp ou e-mail ---------- */
+var recebidas=ls("eva-caju-perguntas")||[]; if(!Array.isArray(recebidas))recebidas=[];
+function pintarRecebidas(){
+  $("perguntasN").textContent="("+recebidas.length+")";
+  var box=$("perguntasLista");box.textContent="";
+  if(!recebidas.length)box.appendChild(el("div",null,"Nenhuma pergunta ainda."));
+  recebidas.forEach(function(t){box.appendChild(el("div",null,t));});
+}
+pintarRecebidas();
+$("perguntaForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var t=$("perguntaTxt").value.trim();
+  if(!t){$("perguntaOk").textContent="Escreva a sua dúvida antes de enviar.";$("perguntaTxt").focus();return;}
+  $("perguntaEnviar").disabled=true;
+  postar("pergunta",{texto:t.slice(0,600)}).then(function(){
+    $("perguntaTxt").value=""; $("perguntaOk").textContent="Pergunta enviada para a Eva."; atualizar();
+  }).catch(function(){
+    /* sem conexão com o serviço: guarda neste aparelho e oferece WhatsApp ou e-mail */
+    recebidas.push(t.slice(0,600)); ls("eva-caju-perguntas",recebidas); pintarRecebidas();
+    $("perguntaTxt").value=""; $("perguntaOk").textContent="Não conseguimos enviar agora. Use WhatsApp ou e-mail abaixo.";
+  }).then(function(){$("perguntaEnviar").disabled=false;});
+});
+function textoPerguntas(){
+  var lista=recebidas.slice(),t=$("perguntaTxt").value.trim(); if(t)lista.push(t);
+  if(!lista.length)return null;
+  return "Dúvidas do treinamento Eva Maternidade + Caju:"+NL+NL+lista.map(function(x,i){return (i+1)+". "+x;}).join(NL);
+}
+var NL=String.fromCharCode(10);
+$("perguntaWhats").addEventListener("click",function(){
+  var m=textoPerguntas(); if(!m){$("perguntaOk").textContent="Escreva uma pergunta primeiro.";return;}
+  var a=document.createElement("a");a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+});
+$("perguntaEmail").addEventListener("click",function(){
+  var m=textoPerguntas(); if(!m){$("perguntaOk").textContent="Escreva uma pergunta primeiro.";return;}
+  location.href="mailto:contato@evamaternidade.com.br?subject="+encodeURIComponent("Dúvidas - treinamento Eva + Caju")+"&body="+encodeURIComponent(m);
+});
+
+function gravarEstado(){}
+function pintarSeguir(){}
+
+/* ---------- início ---------- */
+var h=location.hash.slice(1),k0=slides.findIndex(function(s){return s.id===h;});
+ir(k0>=0?k0:0,true);
+ciclo();
+pintarTodos();
+})();
+</script>
+</body>
+</html>
