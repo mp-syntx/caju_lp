@@ -519,6 +519,9 @@ ul.chips-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8p
 .seguir[aria-pressed="true"]{background:#F2FADF}
 .cont-slide,.status{display:none!important}
 .seguir:not([hidden]){display:inline-block}
+body.apresentadora .status{display:inline-block!important}
+/* celular no modo guiado: o botão de seguir ocupa o lugar do contato no rodapé */
+@media (max-width:700px){.base:has(.seguir:not([hidden])) .contato-btn{display:none}}
 .contato-btn{border:0;background:var(--tinta);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:.82em;white-space:nowrap;transition:transform .2s}
 .contato-btn:hover{transform:translateY(-2px)}
 .painel-contato{position:fixed;right:14px;bottom:78px;z-index:21;width:min(360px,calc(100vw - 28px));background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-radius:var(--r);box-shadow:0 18px 48px rgba(0,0,0,.28);padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:15px;animation:surge .35s cubic-bezier(.2,.8,.2,1) both}
@@ -1053,8 +1056,21 @@ function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k))
 /* ---------- estado ---------- */
 var slides=[].slice.call(document.querySelectorAll(".slide"));
 var atual=0;
-var isHost=false;
-var st={on:false,slide:null};
+/* modos: sem parâmetro = individual; ?modo=guiado = segue a apresentadora; ?apresentar=CHAVE = apresentadora */
+var PARAMS=new URLSearchParams(location.search);
+var CHAVE=(PARAMS.get("apresentar")||"").trim();
+try{
+  if(CHAVE){
+    /* tira a chave da barra de endereço, que aparece na tela projetada; a aba guarda para recarregar */
+    sessionStorage.setItem("eva-caju-chave",CHAVE);
+    PARAMS.delete("apresentar");
+    history.replaceState(null,"",location.pathname+(PARAMS.toString()?"?"+PARAMS.toString():"")+location.hash);
+  }else if(!PARAMS.get("modo")){CHAVE=sessionStorage.getItem("eva-caju-chave")||"";}
+}catch(e){}
+var isHost=!!CHAVE;
+var GUIADO=!isHost&&/^(guiado|participante)$/i.test(PARAMS.get("modo")||"");
+if(isHost)document.body.classList.add("apresentadora");
+var st={on:false,slide:null,rev:{}};
 /* ---------- placar ao vivo e perguntas: serviço eva-treino (Cloud Run) ---------- */
 var API="https://eva-treino-386744499912.us-central1.run.app";
 var TURMA=(function(){
@@ -1088,8 +1104,8 @@ function ir(i,remoto){
   $("ant").disabled=i===0; $("prox").disabled=i===slides.length-1;
   if(location.hash!=="#"+slides[i].id){try{history.replaceState(null,"","#"+slides[i].id);}catch(e){location.hash=slides[i].id;}}
   if(!remoto){
-    if(isHost&&st.on){st.slide=slides[i].id;gravarEstado();}
-    else if(!isHost&&st.on&&seguir&&st.slide&&st.slide!==slides[i].id){seguir=false;pintarSeguir();}
+    if(isHost){st.slide=slides[i].id;gravarEstado();}
+    else if(GUIADO&&central()&&seguir&&st.slide&&st.slide!==slides[i].id){seguir=false;pintarSeguir();}
   }
   var q=slides[i].dataset.quiz; if(q)pintarQuiz(q);
 }
@@ -1111,7 +1127,8 @@ document.addEventListener("keydown",function(e){
 window.addEventListener("hashchange",function(){irId(location.hash.slice(1));});
 
 /* ---------- quiz ---------- */
-function revelado(q){return !!revLocal[q];}
+function central(){return (isHost||GUIADO)&&aoVivo&&st.on;}
+function revelado(q){return central()?!!st.rev[q]:!!revLocal[q];}
 function contar(q){
   if(!placar||!placar[q])return null;
   var c=placar[q].slice(),p=pendentes[q];
@@ -1129,8 +1146,17 @@ function montarQuiz(q){
   masc.className="qz-masc";masc.alt="";masc.src=MASC.n;
   var lado=el("div","qz-lado"),info=el("span","nota"),btn=el("button","btn","Revelar resposta");
   btn.hidden=true;
-  btn.addEventListener("click",function(){revLocal[q]=true;pintarQuiz(q);});
-  lado.appendChild(info);lado.appendChild(btn);pe.appendChild(masc);pe.appendChild(lado);esq.appendChild(pe);
+  btn.addEventListener("click",function(){
+    if(isHost&&aoVivo){st.rev[q]=true;st.on=true;gravarEstado();}
+    else revLocal[q]=true;
+    pintarQuiz(q);
+  });
+  var ocultar=null;
+  if(isHost){
+    ocultar=el("button","btn sec","Ocultar resposta");ocultar.hidden=true;
+    ocultar.addEventListener("click",function(){st.rev[q]=false;revLocal[q]=false;festejado[q]=0;gravarEstado();pintarQuiz(q);});
+  }
+  lado.appendChild(info);lado.appendChild(btn);if(ocultar)lado.appendChild(ocultar);pe.appendChild(masc);pe.appendChild(lado);esq.appendChild(pe);
   var lista=el("div","quiz"),ops=[];
   d.o.forEach(function(txt,i){
     var b=el("button","opc");
@@ -1145,7 +1171,7 @@ function montarQuiz(q){
   if(d.dor)ex.appendChild(el("span","tag","Dor ligada: "+d.dor));
   dir.appendChild(ex);
   qz.appendChild(esq);qz.appendChild(dir);sec.appendChild(qz);
-  quizUI[q]={ops:ops,info:info,btn:btn,ex:ex,tit:tit,masc:masc,dir:dir};
+  quizUI[q]={ops:ops,info:info,btn:btn,ocultar:ocultar,ex:ex,tit:tit,masc:masc,dir:dir};
 }
 function pintarQuiz(q){
   var ui=quizUI[q],d=QUIZ[q]; if(!ui)return;
@@ -1161,7 +1187,9 @@ function pintarQuiz(q){
     o.barra.style.width=pct+"%";
     o.cont.textContent=cc&&cc.total?cc.c[i]+" · "+pct+"%":"";
   });
-  ui.btn.hidden=rev; ui.btn.disabled=false;
+  var aguarda=GUIADO&&central();
+  ui.btn.hidden=rev||aguarda; ui.btn.disabled=false;
+  if(ui.ocultar)ui.ocultar.hidden=!rev;
   var era=ui.ex.hidden; ui.ex.hidden=!rev;
   var src=rev?MASC.ok:MASC.n;
   if(ui.masc.getAttribute("src")!==src){ui.masc.src=src;ui.masc.classList.remove("pula");void ui.masc.offsetWidth;ui.masc.classList.add("pula");}
@@ -1172,6 +1200,7 @@ function pintarQuiz(q){
   }
   var tot=cc?cc.total:0;
   ui.info.textContent=aoVivo?(tot===1?"1 resposta":tot+" respostas"):(meu!=null?"Resposta registrada neste aparelho.":"");
+  if(aguarda&&!rev)ui.info.textContent+=(ui.info.textContent?" · ":"")+"a apresentadora revela a resposta";
   ui.info.hidden=!ui.info.textContent;
 }
 function pintarTodos(){Object.keys(quizUI).forEach(pintarQuiz);}
@@ -1197,17 +1226,30 @@ function atualizar(){
   fetch(API+"/estado?turma="+encodeURIComponent(TURMA)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(d){
       placar=d.placar||{}; pendentes={}; aoVivo=true;
+      var ap=d.apresentacao||{};
+      if(isHost){
+        /* a apresentadora é a fonte do estado: reenvia se o serviço reiniciou ou divergiu */
+        var difere=!ap.on||ap.slide!==slides[atual].id||Object.keys(QUIZ).some(function(k){return !!(ap.rev||{})[k]!==!!st.rev[k];});
+        st.on=true; if(difere){st.slide=slides[atual].id;gravarEstado();}
+      }else if(GUIADO){
+        st.on=!!ap.on; st.slide=ap.slide||null; st.rev=ap.rev||{};
+        if(st.on&&seguir&&st.slide&&st.slide!==slides[atual].id)irId(st.slide,true);
+      }
+      pintarSeguir();
       if(Array.isArray(d.perguntas)){recebidas=d.perguntas.slice();pintarRecebidas();}
       pintarStatus(); pintarTodos();
     })
     .catch(function(){aoVivo=false;pintarStatus();})
     .then(function(){consultando=false;});
 }
-function pintarStatus(){$("status").textContent=aoVivo?"Ao vivo":"Modo individual";}
+function pintarStatus(){
+  var t=chaveInvalida?"Chave de apresentadora inválida":!aoVivo?"Sem conexão":isHost?"Apresentando ao vivo":GUIADO?"Ao vivo · guiado":"Ao vivo";
+  $("status").textContent=t; $("status").classList.toggle("vivo",aoVivo&&isHost);
+}
 function ciclo(){
   if(!document.hidden)atualizar();
   var s=slides[atual],perto=s&&(s.dataset.quiz||s.id==="perguntas");
-  setTimeout(ciclo,perto?3000:15000);
+  setTimeout(ciclo,GUIADO?2000:perto?3000:15000);
 }
 Object.keys(QUIZ).forEach(montarQuiz);
 
@@ -1467,8 +1509,29 @@ $("perguntaEmail").addEventListener("click",function(){
   location.href="mailto:contato@evamaternidade.com.br?subject="+encodeURIComponent("Dúvidas - treinamento Eva + Caju")+"&body="+encodeURIComponent(m);
 });
 
-function gravarEstado(){}
-function pintarSeguir(){}
+var chaveInvalida=false;
+function gravarEstado(){
+  if(!isHost)return;
+  var rev={}; Object.keys(QUIZ).forEach(function(k){rev[k]=!!st.rev[k];});
+  postar("apresentar",{chave:CHAVE,slide:st.slide||slides[atual].id,rev:rev}).catch(function(e){
+    if(String(e&&e.message)==="403"){
+      /* chave errada: volta ao modo individual e avisa só nesta tela */
+      chaveInvalida=true;isHost=false;try{sessionStorage.removeItem("eva-caju-chave");}catch(x){}
+      pintarStatus();pintarTodos();
+    }
+  });
+}
+function pintarSeguir(){
+  var b=$("seguir"),vis=GUIADO&&central();
+  b.hidden=!vis; if(!vis)return;
+  b.setAttribute("aria-pressed",seguir?"true":"false");
+  b.textContent=seguir?"Seguindo a apresentação":"Voltar à apresentação";
+}
+$("seguir").addEventListener("click",function(){
+  seguir=!seguir;
+  if(seguir&&st.slide)irId(st.slide,true);
+  pintarSeguir();
+});
 
 /* ---------- início ---------- */
 var h=location.hash.slice(1),k0=slides.findIndex(function(s){return s.id===h;});
