@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eva Maternidade para clientes Caju</title>
-<meta name="description" content="Benefício de cuidado contínuo na maternidade para empresas clientes Caju. Envie os dados e receba o contrato com a condição especial da parceria.">
+<meta name="description" content="Benefício de cuidado contínuo na maternidade para empresas clientes Caju. Peça uma demonstração com diagnóstico e conheça a condição especial da parceria.">
 <!-- protótipo: fora dos buscadores até a validação -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#E4F5FB">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261030-2">
+<link rel="stylesheet" href="styles.css?v=20261125-1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -55,13 +55,12 @@
       <div class="hero-txt">
         <p class="selo"><img src="assets/img/logo-caju.svg" alt="" width="44" height="18"><span>Condição exclusiva para clientes Caju</span></p>
         <h1 id="hero-t">Cuidado contínuo na maternidade para as suas colaboradoras</h1>
-        <p class="lead">Da tentativa de engravidar ao retorno ao trabalho, a Eva Maternidade acompanha cada fase pelo app, com especialistas e um painel para o RH. Envie os dados e receba o contrato com a condição da parceria.</p>
+        <p class="lead">Da tentativa de engravidar ao retorno ao trabalho, a Eva Maternidade acompanha cada fase pelo app, com especialistas e um painel para o RH. Peça uma demonstração: entendemos o cenário da sua empresa e mostramos como a Eva pode ajudar, com a condição da parceria.</p>
         <ul class="garantias">
           <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Sem compromisso até assinar</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span>Contrato em até <span data-sla>2 dias úteis</span></span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Diagnóstico antes de qualquer proposta</li>
           <li><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>A colaboradora não paga nada</li>
         </ul>
-        <p class="hero-alt">Prefere tirar dúvidas antes? <a href="#solicitar" data-modo="conversa">Falar com um especialista</a></p>
       </div>
       <img class="hero-foto" src="assets/img/hero-mae-trabalho.webp" alt="Mulher sorrindo com o bebê no colo, diante do notebook" width="1380" height="1490" fetchpriority="high">
     </div>
@@ -71,180 +70,53 @@
   <aside class="form-card" id="solicitar" aria-labelledby="form-t">
     <div class="fc-head">
       <p class="fc-selo"><img src="assets/img/logo-caju.svg" alt="" width="40" height="16">Parceria Caju</p>
-      <h2 id="form-t">Solicite seu contrato</h2>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Como você quer seguir">
-      <button type="button" role="tab" id="tab-contrato" aria-controls="painel-contrato" aria-selected="true">Solicitar contrato</button>
-      <button type="button" role="tab" id="tab-conversa" aria-controls="painel-conversa" aria-selected="false" tabindex="-1">Falar com especialista</button>
+      <h2 id="form-t">Conheça a Eva e solicite uma demonstração</h2>
     </div>
 
     <div class="fc-body">
-      <!-- trilha: contrato -->
-      <div class="aba" id="painel-contrato" role="tabpanel" aria-labelledby="tab-contrato">
-        <div class="prog" id="prog" aria-hidden="true">
-          <span class="on"></span><span></span><span></span>
-          <b id="prog-t">Etapa 1 de 3 · Você</b>
-        </div>
-
-        <!-- passo 1: você -->
-        <form id="f-voce" class="passo" novalidate>
-          <label class="f"><span>Seu nome <i>*</i></span>
-            <input name="nome" type="text" autocomplete="name" required>
-          </label>
-          <label class="f"><span>E-mail corporativo <i>*</i></span>
-            <input name="email" type="email" autocomplete="email" inputmode="email" required>
-          </label>
-          <div class="g2">
-            <label class="f"><span>Cargo</span>
-              <input name="cargo" type="text" autocomplete="organization-title">
-            </label>
-            <label class="f"><span>WhatsApp</span>
-              <input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 90000-0000">
-            </label>
-          </div>
-          <button class="btn btn-full" type="submit">Continuar<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </form>
-
-        <!-- passo 2: empresa + aceite (envia a solicitação) -->
-        <form id="f-empresa" class="passo" novalidate hidden>
+      <form id="f-demo" novalidate>
+        <label class="f"><span>Seu nome <i>*</i></span>
+          <input name="nome" type="text" autocomplete="name" required>
+        </label>
+        <label class="f"><span>E-mail corporativo <i>*</i></span>
+          <input name="email" type="email" autocomplete="email" inputmode="email" required>
+        </label>
+        <div class="g2">
           <label class="f"><span>Empresa <i>*</i></span>
             <input name="empresa" type="text" autocomplete="organization" required>
           </label>
-          <div class="g2">
-            <label class="f"><span>CNPJ <i>*</i></span>
-              <input name="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" required>
-            </label>
-            <label class="f"><span>Nº de colaboradores <i>*</i></span>
-              <input name="headcount" type="text" inputmode="numeric" placeholder="Aprox., ex.: 350" required>
-            </label>
-          </div>
-          <fieldset class="chips">
-            <legend>Plano de interesse</legend>
-            <label><input type="radio" name="plano" value="Essencial"><span>Essencial</span></label>
-            <label><input type="radio" name="plano" value="Cuidado"><span>Cuidado</span></label>
-            <label><input type="radio" name="plano" value="Quero ajuda para escolher"><span>Quero ajuda</span></label>
-          </fieldset>
-          <label class="aceite">
-            <input type="checkbox" name="aceite" required>
-            <span>Li e aceito o <button type="button" class="link" data-abre-termo>Termo de Solicitação</button>. A contratação só acontece com o contrato assinado. <i>*</i></span>
+          <label class="f"><span>Quantidade de vidas <i>*</i></span>
+            <input name="vidas" type="text" inputmode="numeric" placeholder="Aprox., ex.: 350" required>
           </label>
-          <p class="form-erro" role="alert" hidden></p>
-          <button class="btn btn-full" type="submit">Enviar dados para contrato</button>
-          <button class="btn-txt" type="button" data-voltar="f-voce"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Voltar</button>
-        </form>
-
-        <!-- confirmação + convite à etapa opcional -->
-        <div class="ok" id="ok-solicitacao" tabindex="-1" hidden>
-          <span class="ok-ico" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span>
-          <h3>Solicitação enviada<span data-nome></span>.</h3>
-          <p>O contrato chega em <b data-email></b> em até <span data-sla>2 dias úteis</span>, já com a condição Caju.</p>
-          <div class="convite">
-            <p><b>Quer adiantar os dados do contrato?</b> Razão social, quem assina e o financeiro. Leva um minuto.</p>
-            <button type="button" class="btn btn-full" id="ir-contrato">Adiantar agora</button>
-            <button type="button" class="btn-txt" data-pular>Agora não, a Eva me procura</button>
-          </div>
         </div>
-
-        <!-- passo 3a: dados da empresa para o contrato (opcional) -->
-        <form id="f-juridico" class="passo" novalidate hidden>
-          <p class="cnpj-status" id="cnpj-status" aria-live="polite"></p>
-          <label class="f"><span>Razão social</span>
-            <input name="razao_social" type="text">
+        <div class="g2">
+          <label class="f"><span>Cargo</span>
+            <input name="cargo" type="text" autocomplete="organization-title">
           </label>
-          <div class="g2">
-            <label class="f"><span>CEP</span>
-              <input name="cep" type="text" inputmode="numeric" autocomplete="postal-code">
-            </label>
-            <label class="f"><span>Cidade / UF</span>
-              <input name="cidade_uf" type="text">
-            </label>
-          </div>
-          <label class="f"><span>Endereço</span>
-            <input name="endereco" type="text" autocomplete="street-address">
+          <label class="f"><span>WhatsApp</span>
+            <input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 90000-0000">
           </label>
-          <button class="btn btn-full" type="submit">Continuar<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button class="btn-txt" type="button" data-pular>Pular esta etapa</button>
-        </form>
-
-        <!-- passo 3b: assinatura e financeiro (opcional) -->
-        <form id="f-assinatura" class="passo" novalidate hidden>
-          <fieldset class="chips">
-            <legend>Quem assina o contrato?</legend>
-            <label><input type="radio" name="signatario" value="Sou eu" checked><span>Sou eu</span></label>
-            <label><input type="radio" name="signatario" value="Outra pessoa"><span>Outra pessoa</span></label>
-          </fieldset>
-          <div id="sig-campos" hidden>
-            <div class="g2">
-              <label class="f"><span>Nome de quem assina</span>
-                <input name="sig_nome" type="text">
-              </label>
-              <label class="f"><span>Cargo</span>
-                <input name="sig_cargo" type="text">
-              </label>
-            </div>
-            <label class="f"><span>E-mail de quem assina</span>
-              <input name="sig_email" type="email" inputmode="email">
-            </label>
-          </div>
-          <div class="g2">
-            <label class="f"><span>E-mail do financeiro</span>
-              <input name="fin_email" type="email" inputmode="email" placeholder="Para nota e boleto">
-            </label>
-            <label class="f"><span>Previsão de início</span>
-              <select name="inicio" id="f-inicio"><option value="">Selecione</option></select>
-            </label>
-          </div>
-          <label class="f"><span>Observações</span>
-            <textarea name="obs" rows="2" placeholder="Ex.: usamos modelo próprio de contrato"></textarea>
-          </label>
-          <p class="form-erro" role="alert" hidden></p>
-          <button class="btn btn-full" type="submit">Enviar dados do contrato</button>
-          <button class="btn-txt" type="button" data-pular>Pular esta etapa</button>
-        </form>
-
-        <div class="ok" id="ok-final" tabindex="-1" hidden>
-          <span class="ok-ico" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span>
-          <h3>Tudo certo<span data-nome></span>.</h3>
-          <p data-final-msg></p>
-          <ol class="proximos">
-            <li><b>Hoje</b> você recebe um e-mail com a cópia do Termo.</li>
-            <li><b>Em até <span data-sla>2 dias úteis</span></b>, o contrato chega para revisão.</li>
-            <li><b>Depois da assinatura</b>, a equipe Eva combina a implantação com o RH.</li>
-          </ol>
         </div>
+        <label class="f"><span>E-mail do consultor Caju que atende a empresa</span>
+          <input name="consultor_email" type="email" inputmode="email" placeholder="Se souber">
+        </label>
+        <p class="form-erro" role="alert" hidden></p>
+        <button class="btn btn-full" type="submit">Solicitar demonstração</button>
+      </form>
+
+      <!-- 20 vidas ou mais: segue para a agenda -->
+      <div class="ok" id="ok-demo" tabindex="-1" hidden>
+        <span class="ok-ico" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span>
+        <h3>Pedido recebido<span data-nome></span>.</h3>
+        <p>Escolha o melhor horário para a demonstração. Também enviamos o link para <b data-email></b>.</p>
+        <a class="btn btn-full" id="link-agenda" href="https://calendly.com/contato-evamaternidade/conversa-com-a-eva-maternidade" target="_blank" rel="noopener">Escolher horário<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
 
-      <!-- trilha: especialista -->
-      <div class="aba" id="painel-conversa" role="tabpanel" aria-labelledby="tab-conversa" hidden>
-        <form id="f-conversa" novalidate>
-          <p class="aba-intro">Uma pessoa da equipe Eva responde suas dúvidas sobre planos, valores e implantação.</p>
-          <label class="f"><span>Seu nome <i>*</i></span>
-            <input name="nome" type="text" autocomplete="name" required>
-          </label>
-          <label class="f"><span>E-mail corporativo <i>*</i></span>
-            <input name="email" type="email" autocomplete="email" inputmode="email" required>
-          </label>
-          <div class="g2">
-            <label class="f"><span>Empresa <i>*</i></span>
-              <input name="empresa" type="text" autocomplete="organization" required>
-            </label>
-            <label class="f"><span>WhatsApp</span>
-              <input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 90000-0000">
-            </label>
-          </div>
-          <label class="f"><span>Sobre o que quer conversar?</span>
-            <textarea name="mensagem" rows="2" placeholder="Ex.: entender os valores"></textarea>
-          </label>
-          <p class="form-erro" role="alert" hidden></p>
-          <button class="btn btn-full" type="submit">Falar com um especialista</button>
-        </form>
-        <div class="ok" id="ok-conversa" tabindex="-1" hidden>
-          <span class="ok-ico" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span>
-          <h3>Pedido recebido<span data-nome></span>.</h3>
-          <p>Um especialista da Eva fala com você em <b data-email></b>. Se você chegou por um consultor Caju, ele acompanha a conversa.</p>
-          <button type="button" class="btn btn-ghost btn-full" data-ir-contrato>Já quero solicitar o contrato</button>
-        </div>
+      <!-- menos de 20 vidas -->
+      <div class="ok" id="ok-porte" tabindex="-1" hidden>
+        <h3>Obrigada pelo interesse na Eva Maternidade!</h3>
+        <p>A condição da parceria com a Caju vale para empresas a partir de 20 vidas, e por isso não conseguimos seguir com a demonstração agora.</p>
+        <p>Guardamos seu contato. Se o time crescer, ou se o número de vidas informado não estiver certo, é só escrever para <a href="mailto:contato@evamaternidade.com.br">contato@evamaternidade.com.br</a>.</p>
       </div>
 
       <details class="proto-payload" id="proto-payload" hidden>
@@ -291,7 +163,7 @@
   <section class="planos" id="planos" aria-labelledby="planos-t">
     <div class="wrap col">
       <h2 id="planos-t">Dois planos. Você escolhe a profundidade do cuidado.</h2>
-      <p class="sec-lead">Os valores e a condição Caju vêm no contrato. O Cuidado substitui o Essencial; os planos não se somam.</p>
+      <p class="sec-lead">Os valores e a condição Caju vêm na proposta, depois da demonstração. O Cuidado substitui o Essencial; os planos não se somam.</p>
       <div class="planos-grid">
         <article class="plano">
           <h3>Essencial</h3>
@@ -320,7 +192,7 @@
           <button type="button" class="btn btn-full" data-plano="Cuidado">Quero o Cuidado</button>
         </article>
       </div>
-      <p class="planos-nota">Em dúvida? <button type="button" class="link" data-plano="Quero ajuda para escolher">A gente ajuda a escolher.</button></p>
+      <p class="planos-nota">Em dúvida? <button type="button" class="link" data-plano="Quero ajuda para escolher">Na demonstração, a gente ajuda a escolher.</button></p>
     </div>
   </section>
 
@@ -369,11 +241,11 @@
         <span aria-hidden="true">×</span>
         <img src="assets/img/logo-caju.svg" alt="Caju" width="74" height="30">
       </div>
-      <h2 id="contratacao-t">A Caju apresenta. A Eva cuida. Você assina uma vez.</h2>
+      <h2 id="contratacao-t">A Caju apresenta. A Eva entende o seu cenário. Você decide com calma.</h2>
       <ol class="passos">
-        <li><h3>Envie os dados</h3><p>Uns dois minutos, só o necessário para montar o contrato. Nada é cobrado nesta etapa.</p></li>
-        <li><h3>Receba o contrato</h3><p>Em até <span data-sla>2 dias úteis</span>, com valores, escopo, prazos e a condição Caju. Seu jurídico revisa com calma.</p></li>
-        <li><h3>Assine e comece</h3><p>Com o contrato assinado, a equipe Eva conduz a implantação junto com o RH.</p></li>
+        <li><h3>Peça a demonstração</h3><p>Uns dois minutos. Em seguida, você escolhe o horário na agenda.</p></li>
+        <li><h3>Diagnóstico com a Eva</h3><p>Entendemos como a sua empresa cuida hoje das famílias e mostramos como a Eva pode ajudar. Valores e contrato vêm só depois dessa conversa.</p></li>
+        <li><h3>Proposta, contrato e implantação</h3><p>A proposta chega com a condição Caju. Com o contrato assinado, a equipe Eva conduz a implantação junto com o RH.</p></li>
       </ol>
       <p class="papeis">A Caju é a parceira que apresenta a Eva às empresas clientes. Quem presta o serviço e assina o contrato com a sua empresa é a Eva Saúde.</p>
     </div>
@@ -382,15 +254,19 @@
   <!-- dúvidas -->
   <section class="faq" id="faq" aria-labelledby="faq-t">
     <div class="wrap col">
-      <h2 id="faq-t">Antes de enviar</h2>
+      <h2 id="faq-t">Antes de pedir a demonstração</h2>
       <div class="faq-list">
         <details>
-          <summary>Ao enviar os dados, já estou contratando?</summary>
-          <p>Não. Você está pedindo o contrato. A prestação do serviço só começa quando o Contrato de Prestação de Serviços é assinado pelas duas partes. Até lá, nada é cobrado.</p>
+          <summary>Ao pedir a demonstração, já estou contratando?</summary>
+          <p>Não. Você está pedindo uma demonstração. Valores e contrato vêm depois do diagnóstico, e o serviço só começa quando o contrato é assinado pelas duas partes. Até lá, nada é cobrado.</p>
         </details>
         <details>
           <summary>Quanto custa?</summary>
-          <p>Depende do plano e do número de colaboradores. O valor vem detalhado no contrato, já com a condição especial da parceria Caju. Se preferir entender os valores antes, <a href="#solicitar" data-modo="conversa">fale com um especialista</a>.</p>
+          <p>Depende do plano e do número de vidas. Os valores vêm na proposta, depois da demonstração, já com a condição especial da parceria Caju.</p>
+        </details>
+        <details>
+          <summary>Para quais empresas vale a parceria?</summary>
+          <p>Para empresas clientes Caju a partir de 20 vidas.</p>
         </details>
         <details>
           <summary>A colaboradora paga alguma coisa?</summary>
@@ -406,11 +282,11 @@
         </details>
         <details>
           <summary>Quem na empresa deve preencher?</summary>
-          <p>Quem estiver conduzindo o assunto: RH, benefícios ou liderança. Se outra pessoa assina o contrato, é só indicar na última etapa, ou responder o e-mail depois.</p>
+          <p>Quem estiver conduzindo o assunto: RH, benefícios ou liderança. Outras pessoas que participam da decisão podem entrar na demonstração.</p>
         </details>
         <details>
           <summary>O que acontece com os dados que eu envio?</summary>
-          <p>Usamos os dados da empresa e dos contatos profissionais só para elaborar o contrato e falar com você. A Caju recebe apenas o necessário para registrar que a sua empresa chegou pela parceria. Nenhum dado de saúde é coletado aqui.</p>
+          <p>Usamos os dados da empresa e dos contatos profissionais só para a demonstração e para falar com você. A Caju recebe apenas o necessário para registrar que a sua empresa chegou pela parceria. Nenhum dado de saúde é coletado aqui.</p>
         </details>
       </div>
     </div>
@@ -431,34 +307,11 @@
 
 <!-- celular: volta ao formulário -->
 <div class="barra" id="barra">
-  <a class="btn btn-full" href="#solicitar"><span id="barra-t">Solicitar contrato</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="btn btn-full" href="#solicitar"><span id="barra-t">Solicitar demonstração</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
 
 <div class="proto-flag" id="proto-flag" hidden>Protótipo para validação · o formulário não envia dados</div>
 
-<dialog class="termo" id="termo" aria-labelledby="termo-t">
-  <form method="dialog" class="termo-in">
-    <header>
-      <h2 id="termo-t">Termo de Solicitação de Contratação</h2>
-      <p class="termo-v" data-termo-versao></p>
-    </header>
-    <div class="termo-corpo">
-      <ol>
-        <li><b>Natureza.</b> Este termo registra a solicitação da empresa para receber o Contrato de Prestação de Serviços da Eva Maternidade. Ele não é um contrato de prestação de serviços.</li>
-        <li><b>Formalização.</b> A prestação dos serviços só começa com a assinatura do Contrato de Prestação de Serviços pelas partes. Valores, escopo, prazos, faturamento e demais condições são definidos nesse contrato.</li>
-        <li><b>Sem custo nem obrigação.</b> Esta solicitação não gera cobrança nem obrigação de contratar. A empresa pode desistir a qualquer momento antes da assinatura.</li>
-        <li><b>Intermediação da Caju.</b> A empresa declara que conheceu a Eva Maternidade por meio da parceria com a Caju. A Caju atua como intermediária e não presta os serviços.</li>
-        <li><b>Condição da parceria.</b> A solicitação garante as condições especiais da parceria Caju vigentes na data do envio, que serão detalhadas no contrato. Elas valem para solicitações enviadas até 31/12/2026 ou até o limite de empresas da parceria.</li>
-        <li><b>Representação.</b> Quem preenche declara que pode solicitar o contrato em nome da empresa. A assinatura do contrato cabe ao representante legal.</li>
-        <li><b>Dados pessoais (LGPD).</b> São coletados apenas dados da empresa e dos contatos profissionais, para elaborar o contrato e para atendimento. A Eva compartilha com a Caju somente os dados necessários para registrar a origem da solicitação. Nenhum dado de saúde é coletado nesta etapa, e a Caju não tem acesso a dados de saúde.</li>
-      </ol>
-    </div>
-    <footer>
-      <button class="btn" value="ok">Entendi</button>
-    </footer>
-  </form>
-</dialog>
-
-<script src="main.js?v=20261030-2"></script>
+<script src="main.js?v=20261125-1"></script>
 </body>
 </html>

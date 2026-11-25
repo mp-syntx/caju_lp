@@ -1,43 +1,34 @@
 /*
- * LP Eva × Caju: solicitação de contrato.
+ * LP Eva × Caju: pedido de demonstração (funil Caju v2, funil/tasks/T029_funil-caju-demonstracao.md).
  *
- * Em `mode: 'prototype'` nada sai da página: os envios são simulados e o
- * painel "o que seria registrado na AC" mostra o payload de cada envio.
- * Para ligar à ActiveCampaign, trocar `mode` para 'live' (ver funil/tasks/T017_fluxo-comercial-caju.md).
- * `?envio=real` na URL liga o envio só naquela visita, para o teste de ponta a ponta.
+ * Um formulário só. Com 20 vidas ou mais, envia para o formulário 18 da AC ("Caju · Demonstração")
+ * e mostra o link da agenda. Com menos de 20, envia para o formulário 17 ("Caju · Menos de 20 vidas")
+ * e mostra a resposta na tela.
  *
- * Fluxo da trilha de contrato (um cartão, etapas curtas):
- *   1 Você -> 2 Empresa + Termo (envia a solicitação) -> confirmação
- *   -> 3 Contrato, opcional: dados jurídicos -> assinatura/financeiro
+ * `?envio=simulado` na URL não envia nada: mostra o payload de cada envio, para conferência.
  */
 var CONFIG = {
   mode: 'live',
-  // prazo de envio do contrato (pendente de confirmação com a Nathália)
-  sla: '2 dias úteis',
-  termoVersao: 'v0 · rascunho em revisão jurídica (13/10/2026)',
+  minVidas: 20,
   origem: 'Caju',
+  agenda: 'https://calendly.com/contato-evamaternidade/conversa-com-a-eva-maternidade',
   ac: {
     endpoint: 'https://bastasentir.activehosted.com/proc.php',
-    // `or` muda se o formulário for salvo de novo
-    solicitacao: { u: '6AE4D98022FE1', f: '17', or: '40145aa3-1531-4f70-952c-45a43881cbc6' }, // aba "Solicitar contrato" -> etapa 26
-    especialista: { u: '6AE4D99954E95', f: '18', or: '987f0162-5b73-4a74-be1d-e590a8f28e8f' }, // aba "Falar com especialista" -> etapa 14
-    contrato: { u: '6AE4D99AACE57', f: '19', or: 'fe80f479-b391-4d87-91b5-8da5b2dab0eb' },    // etapa opcional: só atualiza o contato
+    // `u` e `or` vêm do embed de cada formulário (/f/embed.php?id=) e mudam se ele for salvo de novo
+    demo: { u: '6B073086E6678', f: '18', or: '43ec0af4-03cd-48a2-bd36-396f30cca10b' },
+    menos20: { u: '6B073085C90D8', f: '17', or: '0e9b318a-d448-4171-b2aa-14b099609d2b' },
     // nome no payload -> nome no formulário; campos vazios não são enviados, para não apagar valores
     fields: {
       fullname: 'fullname', email: 'email', phone: 'phone',
-      nome_da_empresa: 'field[49]', porte: 'field[50]', cargo_na_empresa: 'field[51]',
+      nome_da_empresa: 'field[49]', cargo_na_empresa: 'field[51]',
       utm_medium: 'field[26]', utm_campaign: 'field[27]', utm_source: 'field[28]', utm_content: 'field[57]',
-      b2b_funil_origem: 'field[81]', b2b_cnpj: 'field[82]', b2b_headcount: 'field[83]',
-      b2b_plano_interesse: 'field[84]', b2b_consultor_codigo: 'field[85]',
-      b2b_termo_versao: 'field[86]', b2b_termo_aceite_em: 'field[87]',
-      b2b_razao_social: 'field[88]', b2b_endereco: 'field[89]',
-      b2b_signatario_nome: 'field[90]', b2b_signatario_cargo: 'field[91]', b2b_signatario_email: 'field[92]',
-      b2b_financeiro_email: 'field[93]', b2b_inicio_previsto: 'field[94]', b2b_observacoes: 'field[95]'
+      b2b_funil_origem: 'field[81]', b2b_headcount: 'field[83]', b2b_consultor_codigo: 'field[85]',
+      b2b_consultor_email: 'field[100]'
     }
   }
 };
 
-if (/[?&]envio=real\b/.test(window.location.search)) CONFIG.mode = 'live';
+if (/[?&]envio=simulado\b/.test(window.location.search)) CONFIG.mode = 'prototype';
 
 (function () {
   'use strict';
@@ -74,13 +65,9 @@ if (/[?&]envio=real\b/.test(window.location.search)) CONFIG.mode = 'live';
     return out;
   })();
 
-  /* ---------- textos configuráveis ---------- */
-  function preencherSla(scope) { $$('[data-sla]', scope).forEach(function (el) { el.textContent = CONFIG.sla; }); }
-  preencherSla();
-  $$('[data-termo-versao]').forEach(function (el) { el.textContent = 'Versão ' + CONFIG.termoVersao; });
   if (CONFIG.mode === 'prototype') {
     $('#proto-flag').hidden = false;
-    $('.fc-foot').insertAdjacentHTML('beforeend', '<span class="fc-proto">Protótipo: nada é enviado.</span>');
+    $('.fc-foot').insertAdjacentHTML('beforeend', '<span class="fc-proto">Simulação: nada é enviado.</span>');
   }
 
   /* ---------- topo e barra do celular ---------- */
@@ -104,69 +91,18 @@ if (/[?&]envio=real\b/.test(window.location.search)) CONFIG.mode = 'live';
     if (foco) foco.focus({ preventScroll: true });
   }
 
-  /* ---------- abas ---------- */
-  var tabs = { contrato: $('#tab-contrato'), conversa: $('#tab-conversa') };
-  var paineis = { contrato: $('#painel-contrato'), conversa: $('#painel-conversa') };
-  function abrirAba(nome, foco) {
-    Object.keys(tabs).forEach(function (k) {
-      var on = k === nome;
-      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
-      tabs[k].tabIndex = on ? 0 : -1;
-      paineis[k].hidden = !on;
-    });
-    if (foco) tabs[nome].focus();
-  }
-  tabs.contrato.addEventListener('click', function () { abrirAba('contrato'); });
-  tabs.conversa.addEventListener('click', function () { abrirAba('conversa'); track('aba_especialista'); });
-  $('.tabs').addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    abrirAba(tabs.contrato.getAttribute('aria-selected') === 'true' ? 'conversa' : 'contrato', true);
-  });
-
-  // links "falar com um especialista" no corpo da página
-  $$('a[data-modo]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var modo = a.getAttribute('data-modo');
-      abrirAba(modo);
-      if (desktop.matches) e.preventDefault();
-      var alvo = modo === 'conversa' ? $('#f-conversa').elements.nome : null;
-      realcar(alvo);
-    });
-  });
-
   /* ---------- máscaras e validação ---------- */
   function digits(v) { return (v || '').replace(/\D/g, ''); }
-  function maskCnpj(v) {
-    var d = digits(v).slice(0, 14);
-    return d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
-      .replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2');
-  }
   function maskFone(v) {
     var d = digits(v).slice(0, 11);
     if (d.length > 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
     if (d.length > 2) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
     return d;
   }
-  function maskCep(v) { var d = digits(v).slice(0, 8); return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d; }
   function bind(sel, fn) { $$(sel).forEach(function (el) { el.addEventListener('input', function () { el.value = fn(el.value); }); }); }
-  bind('input[name="cnpj"]', maskCnpj);
   bind('input[name="whatsapp"]', maskFone);
-  bind('input[name="cep"]', maskCep);
-  bind('input[name="headcount"]', function (v) { return digits(v).slice(0, 7); });
+  bind('input[name="vidas"]', function (v) { return digits(v).slice(0, 7); });
 
-  function cnpjValido(v) {
-    var c = digits(v);
-    if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
-    function dv(base) {
-      var pesos = base.length === 12 ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2] : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
-      var s = 0;
-      for (var i = 0; i < base.length; i++) s += +base[i] * pesos[i];
-      var r = s % 11;
-      return r < 2 ? 0 : 11 - r;
-    }
-    var d1 = dv(c.slice(0, 12));
-    return +c[12] === d1 && +c[13] === dv(c.slice(0, 12) + d1);
-  }
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var nomeOk = function (v) { return v.length >= 2; };
   var emailOk = function (v) { return EMAIL_RE.test(v); };
@@ -250,6 +186,7 @@ if (/[?&]envio=real\b/.test(window.location.search)) CONFIG.mode = 'live';
   }
   function travar(btn) { btn.disabled = true; btn.dataset.txt = btn.innerHTML; btn.textContent = 'Enviando…'; }
   function destravar(btn) { btn.disabled = false; if (btn.dataset.txt) btn.innerHTML = btn.dataset.txt; }
+  function merge(a, b) { Object.keys(b).forEach(function (k) { a[k] = b[k]; }); return a; }
 
   function atribuicao() {
     return {
@@ -259,332 +196,79 @@ if (/[?&]envio=real\b/.test(window.location.search)) CONFIG.mode = 'live';
       utm_campaign: attr.utm_campaign || '', utm_content: attr.utm_content || ''
     };
   }
-  // faixa do campo 50, a mesma dos outros formulários: é o que o job usa para classificar
-  function faixaPorte(n) {
-    var faixas = [[1, 'Apenas eu / Autônomo(a)'], [5, '2 a 5 funcionários'], [10, '6 a 10 funcionários'], [20, '11 a 20 funcionários'],
-      [50, '21 a 50 funcionários'], [100, '51 a 100 funcionários'], [250, '101 a 250 funcionários'], [500, '251 a 500 funcionários'],
-      [1000, '501 a 1.000 funcionários']];
-    for (var i = 0; i < faixas.length; i++) if (n <= faixas[i][0]) return faixas[i][1];
-    return 'Mais de 1.000 funcionários';
-  }
-  function merge(a, b) { Object.keys(b).forEach(function (k) { a[k] = b[k]; }); return a; }
 
-  /* ---------- etapas da trilha de contrato ---------- */
-  var ETAPAS = {
-    'f-voce': { n: 1, t: 'Etapa 1 de 3 · Você' },
-    'f-empresa': { n: 2, t: 'Etapa 2 de 3 · Empresa' },
-    'ok-solicitacao': { n: 3, t: 'Solicitação enviada · etapa 3 é opcional', feito: 2 },
-    'f-juridico': { n: 3, t: 'Etapa 3 de 3 · Dados do contrato (opcional)', feito: 2 },
-    'f-assinatura': { n: 3, t: 'Etapa 3 de 3 · Assinatura e financeiro (opcional)', feito: 2 },
-    'ok-final': { n: 3, t: 'Tudo certo', feito: 3 }
-  };
-  var atual = 'f-voce';
+  // link da agenda já com nome e e-mail, para o agendamento voltar ao mesmo contato na AC
+  function linkAgenda(c) {
+    var partes = c.nome.split(/\s+/);
+    var qs = new URLSearchParams({ first_name: partes[0], last_name: partes.slice(1).join(' '), email: c.email });
+    return CONFIG.agenda + '?' + qs.toString();
+  }
+
+  /* ---------- formulário único ---------- */
+  var fDemo = $('#f-demo');
   var iniciou = false;
-  function mostrarEtapa(id) {
-    atual = id;
-    Object.keys(ETAPAS).forEach(function (k) { $('#' + k).hidden = k !== id; });
-    var e = ETAPAS[id];
-    var feito = e.feito || e.n - 1;
-    $$('#prog span').forEach(function (s, i) {
-      s.className = i < feito ? 'done' : (i === e.n - 1 ? 'on' : '');
-    });
-    $('#prog-t').textContent = e.t;
-    $('#barra-t').textContent = id === 'f-voce' ? 'Solicitar contrato'
-      : (id === 'ok-final' ? 'Ver minha solicitação' : 'Continuar solicitação');
-    var alvo = $('#' + id);
-    var campo = alvo.querySelector('input:not([type=radio]):not([type=checkbox]), button');
-    $('.fc-body').scrollTop = 0;
-    if (campo && alvo.tagName === 'FORM') campo.focus({ preventScroll: true });
-    else alvo.focus({ preventScroll: true });
-    if (!desktop.matches) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    track('etapa', { etapa: id });
-  }
-
-  var contato = {};
-  function preencherConfirmacao(scope) {
-    $$('[data-nome]', scope).forEach(function (el) { el.textContent = contato.nome ? ', ' + contato.nome.split(' ')[0] : ''; });
-    $$('[data-email]', scope).forEach(function (el) { el.textContent = contato.email || 'seu e-mail'; });
-  }
-  function valorRadio(form, nome) {
-    var r = form.querySelector('input[name="' + nome + '"]:checked');
-    return r ? r.value : '';
-  }
-
-  // primeiro toque no formulário (medição de início)
-  $('#painel-contrato').addEventListener('focusin', function () {
+  fDemo.addEventListener('focusin', function () {
     if (!iniciou) { iniciou = true; track('inicio_formulario'); }
   });
-
-  /* passo 1: você */
-  var fVoce = $('#f-voce');
-  var regrasVoce = [
+  var regras = [
     ['nome', nomeOk, 'Conte pra gente o seu nome.'],
     ['email', emailOk, 'Confira o e-mail.'],
-    ['whatsapp', foneOk, 'Informe o WhatsApp com DDD.']
-  ];
-  revalidarNoBlur(fVoce, regrasVoce);
-  fVoce.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var p = validar(fVoce, regrasVoce);
-    if (p) { p.focus(); return; }
-    var v = function (n) { return fVoce.elements[n].value.trim(); };
-    contato = { nome: v('nome'), email: v('email'), cargo: v('cargo'), whatsapp: v('whatsapp') };
-    mostrarEtapa('f-empresa');
-  });
-
-  /* passo 2: empresa + termo -> envia a solicitação (F-A) */
-  var fEmp = $('#f-empresa');
-  var regrasEmp = [
     ['empresa', nomeOk, 'Informe o nome da empresa.'],
-    ['cnpj', cnpjValido, 'Confira o CNPJ: são 14 dígitos válidos.'],
-    ['headcount', function (v) { return +digits(v) >= 1; }, 'Informe um número aproximado.']
+    ['vidas', function (v) { return +digits(v) >= 1; }, 'Informe um número aproximado.'],
+    ['whatsapp', foneOk, 'Informe o WhatsApp com DDD.'],
+    ['consultor_email', opcEmail, 'Confira o e-mail do consultor.']
   ];
-  revalidarNoBlur(fEmp, regrasEmp);
-  fEmp.addEventListener('submit', function (e) {
+  revalidarNoBlur(fDemo, regras);
+
+  fDemo.addEventListener('submit', function (e) {
     e.preventDefault();
-    erroGeral(fEmp);
-    var p = validar(fEmp, regrasEmp);
-    var aceite = fEmp.elements.aceite;
-    aceite.closest('.aceite').classList.toggle('erro', !aceite.checked);
+    erroGeral(fDemo);
+    var p = validar(fDemo, regras);
     if (p) { p.focus(); return; }
-    if (!aceite.checked) {
-      erroGeral(fEmp, 'Para enviar, é preciso aceitar o Termo de Solicitação.');
-      aceite.focus();
-      return;
-    }
-    var v = function (n) { return fEmp.elements[n].value.trim(); };
-    contato.empresa = v('empresa');
-    contato.cnpj = digits(v('cnpj'));
+    var v = function (n) { return fDemo.elements[n].value.trim(); };
+    var contato = { nome: v('nome'), email: v('email') };
+    var vidas = +digits(v('vidas'));
+    var atende = vidas >= CONFIG.minVidas;
     var dados = {
       contato: merge({
         fullname: contato.nome,
         email: contato.email,
-        phone: contato.whatsapp ? '+55' + digits(contato.whatsapp) : '',
-        cargo_na_empresa: contato.cargo,
-        nome_da_empresa: contato.empresa,
-        b2b_cnpj: contato.cnpj,
-        b2b_headcount: digits(v('headcount')),
-        porte: faixaPorte(+digits(v('headcount'))),
-        b2b_plano_interesse: valorRadio(fEmp, 'plano'),
-        b2b_termo_versao: CONFIG.termoVersao,
-        b2b_termo_aceite_em: new Date().toISOString()
+        phone: v('whatsapp') ? '+55' + digits(v('whatsapp')) : '',
+        cargo_na_empresa: v('cargo'),
+        nome_da_empresa: v('empresa'),
+        b2b_headcount: String(vidas),
+        b2b_consultor_email: v('consultor_email')
       }, atribuicao()),
-      negocio: { pipeline: 'Funil Eva Maternidade', estagio: 'Contrato solicitado' },
-      automacao: 'cria o negócio, avisa a Eva e envia a confirmação com o Termo'
+      automacao: atende ? 'automação 47: negócio na etapa 14, aviso ao comercial@ e e-mail com a agenda'
+        : 'automação 46: tag 99, negócio perdido e aviso ao consultor Caju'
     };
-    var btn = $('button[type="submit"]', fEmp);
+    var btn = $('button[type="submit"]', fDemo);
     travar(btn);
-    enviar('solicitacao', 'Solicitação de contrato', dados).then(function () {
+    enviar(atende ? 'demo' : 'menos20', atende ? 'Caju · Demonstração' : 'Caju · Menos de 20 vidas', dados).then(function () {
       destravar(btn);
-      preencherConfirmacao($('#ok-solicitacao'));
-      track('solicitacao_enviada', { plano: dados.contato.b2b_plano_interesse || 'nao_informado' });
-      mostrarEtapa('ok-solicitacao');
+      fDemo.hidden = true;
+      var ok = $(atende ? '#ok-demo' : '#ok-porte');
+      $$('[data-nome]', ok).forEach(function (el) { el.textContent = ', ' + contato.nome.split(' ')[0]; });
+      $$('[data-email]', ok).forEach(function (el) { el.textContent = contato.email; });
+      if (atende) $('#link-agenda').href = linkAgenda(contato);
+      ok.hidden = false;
+      ok.focus({ preventScroll: true });
+      if (!desktop.matches) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('#barra-t').textContent = atende ? 'Escolher horário' : 'Ver resposta';
+      track(atende ? 'demonstracao_enviada' : 'menos_20_vidas');
     }, function () {
       destravar(btn);
-      erroGeral(fEmp, 'Não conseguimos enviar agora. Tente de novo em instantes.');
+      erroGeral(fDemo, 'Não conseguimos enviar agora. Tente de novo em instantes.');
     });
   });
 
-  $$('[data-voltar]').forEach(function (b) {
-    b.addEventListener('click', function () { mostrarEtapa(b.getAttribute('data-voltar')); });
-  });
+  $('#link-agenda').addEventListener('click', function () { track('agenda_aberta'); });
 
-  /* passo 3 (opcional): dados do contrato */
-  var fJur = $('#f-juridico');
-  var fAss = $('#f-assinatura');
-  var juridico = {};
-
-  (function mesesInicio() {
-    var sel = $('#f-inicio');
-    var nomes = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-    var d = new Date();
-    for (var i = 0; i < 6; i++) {
-      var m = new Date(d.getFullYear(), d.getMonth() + i, 1);
-      var t = nomes[m.getMonth()] + ' de ' + m.getFullYear();
-      sel.add(new Option(t.charAt(0).toUpperCase() + t.slice(1), t));
-    }
-    sel.add(new Option('Ainda não sei', 'ainda não sei'));
-  })();
-
-  function preencherSeVazio(nome, valor) {
-    var el = fJur.elements[nome];
-    if (el && !el.value && valor) el.value = valor;
-  }
-  function buscarCnpj() {
-    var status = $('#cnpj-status');
-    if (!contato.cnpj || !window.fetch) return;
-    status.textContent = 'Buscando os dados da empresa pelo CNPJ…';
-    var ctrl = 'AbortController' in window ? new AbortController() : null;
-    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
-    fetch('https://brasilapi.com.br/api/cnpj/v1/' + contato.cnpj, ctrl ? { signal: ctrl.signal } : {})
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) {
-        clearTimeout(t);
-        var rua = [j.descricao_tipo_de_logradouro, j.logradouro].filter(Boolean).join(' ');
-        preencherSeVazio('razao_social', j.razao_social);
-        preencherSeVazio('endereco', [rua, j.numero, j.complemento, j.bairro].filter(Boolean).join(', '));
-        preencherSeVazio('cep', j.cep ? maskCep(String(j.cep)) : '');
-        preencherSeVazio('cidade_uf', j.municipio ? j.municipio + (j.uf ? ' / ' + j.uf : '') : '');
-        status.textContent = 'Preenchemos com os dados públicos do CNPJ. Confira e corrija se precisar.';
-      })
-      .catch(function () {
-        clearTimeout(t);
-        status.textContent = 'Não conseguimos buscar os dados pelo CNPJ. Preencha à mão ou pule.';
-      });
-  }
-
-  $('#ir-contrato').addEventListener('click', function () {
-    mostrarEtapa('f-juridico');
-    buscarCnpj();
-  });
-
-  fJur.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = function (n) { return fJur.elements[n].value.trim(); };
-    juridico = {
-      b2b_razao_social: v('razao_social'),
-      b2b_endereco: [v('endereco'), v('cidade_uf'), v('cep')].filter(Boolean).join(' · ')
-    };
-    mostrarEtapa('f-assinatura');
-  });
-
-  $$('input[name="signatario"]', fAss).forEach(function (r) {
-    r.addEventListener('change', function () { $('#sig-campos').hidden = valorRadio(fAss, 'signatario') !== 'Outra pessoa'; });
-  });
-
-  function finalizar(completo) {
-    var fim = $('#ok-final');
-    $('[data-final-msg]', fim).textContent = completo
-      ? 'Já temos o que precisamos para montar o contrato.'
-      : 'Sem problema. A equipe da Eva pede o que faltar quando enviar o contrato.';
-    preencherConfirmacao(fim);
-    preencherSla(fim);
-    mostrarEtapa('ok-final');
-  }
-
-  function enviarContrato(extra, btn) {
-    var dados = {
-      contato: merge(merge({ email: contato.email }, juridico), extra || {}),
-      automacao: 'atualiza o contato e avisa a Eva'
-    };
-    if (btn) travar(btn);
-    return enviar('contrato', 'Dados do contrato', dados).then(function () {
-      if (btn) destravar(btn);
-      track('contrato_completo');
-      finalizar(true);
-    }, function () {
-      if (btn) destravar(btn);
-      erroGeral(fAss, 'Não conseguimos enviar agora. Tente de novo em instantes.');
-    });
-  }
-
-  var regrasAss = [
-    ['sig_email', opcEmail, 'Confira o e-mail de quem assina.'],
-    ['fin_email', opcEmail, 'Confira o e-mail do financeiro.']
-  ];
-  revalidarNoBlur(fAss, regrasAss);
-  fAss.addEventListener('submit', function (e) {
-    e.preventDefault();
-    erroGeral(fAss);
-    var p = validar(fAss, regrasAss);
-    if (p) { p.focus(); return; }
-    var v = function (n) { return fAss.elements[n].value.trim(); };
-    var outra = valorRadio(fAss, 'signatario') === 'Outra pessoa';
-    enviarContrato({
-      b2b_signatario_nome: outra ? v('sig_nome') : contato.nome,
-      b2b_signatario_cargo: outra ? v('sig_cargo') : contato.cargo,
-      b2b_signatario_email: outra ? v('sig_email') : contato.email,
-      b2b_financeiro_email: v('fin_email'),
-      b2b_inicio_previsto: v('inicio'),
-      b2b_observacoes: v('obs')
-    }, $('button[type="submit"]', fAss));
-  });
-
-  // "pular": da confirmação encerra; dos dados jurídicos vai à assinatura;
-  // da assinatura envia o que já foi preenchido (se houver)
-  $$('[data-pular]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      track('pulou', { etapa: atual });
-      if (atual === 'f-juridico') { juridico = {}; mostrarEtapa('f-assinatura'); return; }
-      if (atual === 'f-assinatura' && (juridico.b2b_razao_social || juridico.b2b_endereco)) { enviarContrato(null, null); return; }
-      finalizar(false);
-    });
-  });
-
-  /* ---------- planos: escolhe o plano no formulário ---------- */
+  /* ---------- planos: levam ao formulário ---------- */
   $$('[data-plano]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var r = $('#f-empresa input[name="plano"][value="' + b.getAttribute('data-plano') + '"]');
-      if (r) r.checked = true;
-      abrirAba('contrato');
       track('plano_escolhido', { plano: b.getAttribute('data-plano') });
-      var foco = null;
-      if (atual === 'f-voce') foco = fVoce.elements.nome.value ? fVoce.querySelector('button[type=submit]') : fVoce.elements.nome;
-      else if (atual === 'f-empresa') foco = fEmp.elements.empresa;
-      realcar(foco);
+      realcar(fDemo.hidden ? null : fDemo.elements.nome);
     });
   });
-
-  /* ---------- falar com especialista ---------- */
-  var fConv = $('#f-conversa');
-  var regrasConv = [
-    ['nome', nomeOk, 'Conte pra gente o seu nome.'],
-    ['email', emailOk, 'Confira o e-mail.'],
-    ['empresa', nomeOk, 'Informe o nome da empresa.'],
-    ['whatsapp', foneOk, 'Informe o WhatsApp com DDD.']
-  ];
-  revalidarNoBlur(fConv, regrasConv);
-  fConv.addEventListener('submit', function (e) {
-    e.preventDefault();
-    erroGeral(fConv);
-    var p = validar(fConv, regrasConv);
-    if (p) { p.focus(); return; }
-    var v = function (n) { return fConv.elements[n].value.trim(); };
-    contato = merge(contato, { nome: v('nome'), email: v('email'), empresa: v('empresa'), whatsapp: v('whatsapp') });
-    var dados = {
-      contato: merge({
-        fullname: contato.nome,
-        email: contato.email,
-        phone: contato.whatsapp ? '+55' + digits(contato.whatsapp) : '',
-        nome_da_empresa: contato.empresa,
-        b2b_observacoes: v('mensagem')
-      }, atribuicao()),
-      negocio: { pipeline: 'Funil Eva Maternidade', estagio: 'Lead recebido' },
-      automacao: 'cria o negócio, avisa a Eva e envia a confirmação'
-    };
-    var btn = $('button[type="submit"]', fConv);
-    travar(btn);
-    enviar('especialista', 'Falar com especialista', dados).then(function () {
-      destravar(btn);
-      fConv.hidden = true;
-      preencherConfirmacao($('#ok-conversa'));
-      $('#ok-conversa').hidden = false;
-      $('#ok-conversa').focus({ preventScroll: true });
-      track('especialista_enviado');
-    }, function () {
-      destravar(btn);
-      erroGeral(fConv, 'Não conseguimos enviar agora. Tente de novo em instantes.');
-    });
-  });
-
-  // da conversa para o contrato, aproveitando o que já foi digitado
-  $$('[data-ir-contrato]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      ['nome', 'email', 'whatsapp'].forEach(function (n) { if (!fVoce.elements[n].value) fVoce.elements[n].value = contato[n] || ''; });
-      if (!fEmp.elements.empresa.value) fEmp.elements.empresa.value = contato.empresa || '';
-      abrirAba('contrato');
-      if (atual === 'f-voce') mostrarEtapa('f-voce');
-    });
-  });
-
-  /* ---------- termo ---------- */
-  var termo = $('#termo');
-  $$('[data-abre-termo]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (typeof termo.showModal === 'function') termo.showModal();
-      else termo.setAttribute('open', '');
-      track('termo_aberto');
-    });
-  });
-  termo.addEventListener('click', function (e) { if (e.target === termo) termo.close(); });
 })();
