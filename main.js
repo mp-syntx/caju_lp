@@ -1,8 +1,8 @@
 /*
  * LP Eva × Caju: pedido de demonstração (funil Caju v2, funil/tasks/T029_funil-caju-demonstracao.md).
  *
- * Um formulário só. Com 20 vidas ou mais, envia para o formulário 18 da AC ("Caju · Demonstração")
- * e mostra o link da agenda. Com menos de 20, envia para o formulário 17 ("Caju · Menos de 20 vidas")
+ * Um formulário só. Com 20 vidas ou mais, envia como formulário 18 ("Caju · Demonstração")
+ * e mostra o link da agenda. Com menos de 20, envia como formulário 17 ("Caju · Menos de 20 vidas")
  * e mostra a resposta na tela.
  *
  * `?envio=simulado` na URL não envia nada: mostra o payload de cada envio, para conferência.
@@ -13,10 +13,9 @@ var CONFIG = {
   origem: 'Caju',
   agenda: 'https://calendly.com/contato-evamaternidade/conversa-com-a-eva-maternidade',
   ac: {
-    endpoint: 'https://bastasentir.activehosted.com/proc.php',
-    // `u` e `or` vêm do embed de cada formulário (/f/embed.php?id=) e mudam se ele for salvo de novo
-    demo: { u: '6B073086E6678', f: '18', or: '43ec0af4-03cd-48a2-bd36-396f30cca10b' },
-    menos20: { u: '6B073085C90D8', f: '17', or: '0e9b318a-d448-4171-b2aa-14b099609d2b' },
+    endpoint: 'https://eva-formularios-386744499912.southamerica-east1.run.app/enviar',
+    demo: { f: '18' },
+    menos20: { f: '17' },
     // nome no payload -> nome no formulário; campos vazios não são enviados, para não apagar valores
     fields: {
       fullname: 'fullname', email: 'email', phone: 'phone',
@@ -154,6 +153,25 @@ if (/[?&]envio=simulado\b/.test(window.location.search)) CONFIG.mode = 'prototyp
   }
 
   /* ---------- envio ---------- */
+  // Envio ao serviço eva-formularios (GCP), que substituiu a ActiveCampaign em 12/2026.
+  // Resolve só com a gravação confirmada. Os nomes dos campos continuam os da AC.
+  var ultimoEnvio = { corpo: '', id: '' };
+  function enviarAoServico(pares, limite) {
+    var corpo = new URLSearchParams(pares);
+    // mesmo preenchimento, mesmo id: tentar de novo não cria outro lead
+    if (corpo.toString() !== ultimoEnvio.corpo) {
+      ultimoEnvio = { corpo: corpo.toString(), id: window.crypto && crypto.randomUUID ? crypto.randomUUID() : '' };
+    }
+    corpo.append('envio_id', ultimoEnvio.id);
+    corpo.append('pagina', location.origin + location.pathname);
+    return new Promise(function (ok, falha) {
+      setTimeout(function () { falha(new Error('tempo')); }, limite);
+      fetch(CONFIG.ac.endpoint, { method: 'POST', body: corpo, keepalive: true }).then(function (r) {
+        if (r.ok) ok(); else falha(new Error('servidor ' + r.status));
+      }, function () { falha(new Error('rede')); });
+    });
+  }
+
   var payloads = [];
   function enviar(form, etapa, dados) {
     if (CONFIG.mode === 'prototype') {
@@ -163,26 +181,13 @@ if (/[?&]envio=simulado\b/.test(window.location.search)) CONFIG.mode = 'prototyp
       $('pre', box).textContent = payloads.join('\n\n');
       return new Promise(function (resolve) { setTimeout(resolve, 650); });
     }
-    // JSONP no proc.php, como o embed oficial da AC: ela responde chamando funções globais
-    return new Promise(function (resolve, reject) {
-      var cfg = CONFIG.ac[form];
-      if (!cfg || !cfg.f) { reject(new Error('config')); return; }
-      var pares = [['u', cfg.u], ['f', cfg.f], ['s', ''], ['c', '0'], ['m', '0'], ['act', 'sub'], ['v', '2'], ['or', cfg.or]];
-      Object.keys(dados.contato).forEach(function (k) {
-        if (dados.contato[k] && CONFIG.ac.fields[k]) pares.push([CONFIG.ac.fields[k], dados.contato[k]]);
-      });
-      var fim = false, timer, s = document.createElement('script');
-      function acabou(fn, arg) { if (fim) return; fim = true; clearTimeout(timer); s.remove(); fn(arg); }
-      window._show_thank_you = function () { acabou(resolve); };
-      window._show_unsubscribe = function () { acabou(resolve); };
-      window._show_error = function (id, msg) { acabou(reject, new Error(String(msg || ''))); };
-      s.src = CONFIG.ac.endpoint + '?' + pares.map(function (x) {
-        return encodeURIComponent(x[0]) + '=' + encodeURIComponent(x[1]);
-      }).join('&') + '&jsonp=true';
-      s.onerror = function () { acabou(reject, new Error('rede')); };
-      timer = setTimeout(function () { acabou(reject, new Error('tempo')); }, 15000);
-      document.head.appendChild(s);
+    var cfg = CONFIG.ac[form];
+    if (!cfg || !cfg.f) return Promise.reject(new Error('config'));
+    var pares = [['f', cfg.f]];
+    Object.keys(dados.contato).forEach(function (k) {
+      if (dados.contato[k] && CONFIG.ac.fields[k]) pares.push([CONFIG.ac.fields[k], dados.contato[k]]);
     });
+    return enviarAoServico(pares, 15000);
   }
   function travar(btn) { btn.disabled = true; btn.dataset.txt = btn.innerHTML; btn.textContent = 'Enviando…'; }
   function destravar(btn) { btn.disabled = false; if (btn.dataset.txt) btn.innerHTML = btn.dataset.txt; }
